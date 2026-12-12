@@ -1,0 +1,85 @@
+import { describe, expect, it } from "@rstest/core";
+import { getContent } from "@/lib/content";
+import { getAllUseCasePairs, getUseCases } from "@/lib/content/use-cases";
+import {
+  buildFaqJsonLd,
+  buildHowToJsonLd,
+  buildSoftwareApplicationJsonLd,
+} from "@/lib/seo/json-ld";
+import {
+  isOfficialScanSakuUrl,
+  isVerifiedScreenshotPath,
+} from "@/lib/validation/urls";
+
+describe("ScanSaku content integrity & bilingual parity", () => {
+  const id = getContent("id");
+  const en = getContent("en");
+
+  it("keeps Indonesian and English feature categories and items in parity", () => {
+    expect(id.features.map((c) => c.id)).toEqual(en.features.map((c) => c.id));
+    id.features.forEach((cat, idx) => {
+      expect(cat.items.map((i) => i.id)).toEqual(
+        en.features[idx].items.map((i) => i.id)
+      );
+    });
+  });
+
+  it("keeps screenshots, guides, faqs, privacy sections, and use-cases in parity", () => {
+    expect(id.screenshots.map((s) => s.id)).toEqual(
+      en.screenshots.map((s) => s.id)
+    );
+    expect(id.faqs.map((f) => f.id)).toEqual(en.faqs.map((f) => f.id));
+    expect(id.guides.length).toBe(en.guides.length);
+    expect(id.privacySections.map((p) => p.id)).toEqual(
+      en.privacySections.map((p) => p.id)
+    );
+    expect(getUseCases("id").length).toBe(getUseCases("en").length);
+    expect(getAllUseCasePairs().length).toBe(3);
+  });
+
+  it("uses only official ScanSaku URLs and verified screenshot paths", () => {
+    for (const content of [id, en]) {
+      expect(isOfficialScanSakuUrl(content.profile.repoUrl)).toBe(true);
+      expect(isOfficialScanSakuUrl(content.profile.releasesUrl)).toBe(true);
+      expect(isOfficialScanSakuUrl(content.profile.latestApkUrl)).toBe(true);
+      expect(isOfficialScanSakuUrl(content.profile.issuesUrl)).toBe(true);
+      expect(
+        isOfficialScanSakuUrl(`mailto:${content.profile.supportEmail}`)
+      ).toBe(true);
+
+      if (content.profile.donationUrl) {
+        expect(isOfficialScanSakuUrl(content.profile.donationUrl)).toBe(true);
+      }
+
+      content.screenshots.forEach((shot) => {
+        expect(isVerifiedScreenshotPath(shot.src)).toBe(true);
+      });
+    }
+  });
+
+  it("rejects unofficial download URLs", () => {
+    expect(isOfficialScanSakuUrl("https://evil.example.com/ScanSaku.apk")).toBe(
+      false
+    );
+    expect(isVerifiedScreenshotPath("https://evil.example.com/fake.png")).toBe(
+      false
+    );
+  });
+
+  it("builds factual JSON-LD schemas without unverified aggregateRating", () => {
+    const appJsonLd = buildSoftwareApplicationJsonLd(id, "id");
+    expect("aggregateRating" in appJsonLd).toBe(false);
+    expect(appJsonLd.name).toBe("ScanSaku");
+    expect(appJsonLd.featureList.length).toBeGreaterThan(0);
+
+    const faqJsonLd = buildFaqJsonLd(id.faqs);
+    expect(faqJsonLd.mainEntity.length).toBe(id.faqs.length);
+
+    const howToJsonLd = buildHowToJsonLd(
+      "Guide",
+      "Summary",
+      getUseCases("id")[0].steps
+    );
+    expect(howToJsonLd.step.length).toBe(4);
+  });
+});

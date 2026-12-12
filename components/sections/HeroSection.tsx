@@ -1,0 +1,109 @@
+import Image from "next/image";
+import { OfficialCtaButton } from "@/components/ui/OfficialCtaButton";
+import type { Locale, ScreenshotAsset, SiteContent } from "@/lib/content/types";
+import { HeroPhoneFrame, HeroTextColumn } from "./HeroMotion";
+
+interface HeroSectionProps {
+  locale: Locale;
+  content: SiteContent;
+  featuredScreenshot?: ScreenshotAsset;
+}
+
+export function HeroSection({
+  locale,
+  content,
+  featuredScreenshot,
+}: HeroSectionProps) {
+  const { profile, home } = content;
+
+  return (
+    <section className="border-b border-border bg-surface py-12 sm:py-16 lg:py-24">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <HeroTextColumn>
+          <div className="flex items-center gap-3.5">
+            <Image
+              src={profile.iconPath}
+              alt={profile.name}
+              width={56}
+              height={56}
+              className="h-14 w-14 rounded-2xl border border-border"
+              priority
+            />
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+              {profile.name}
+            </h1>
+          </div>
+
+          <p className="mt-5 max-w-2xl text-xl font-medium leading-snug text-foreground sm:text-2xl">
+            {profile.tagline}
+          </p>
+
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+            {profile.description}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <OfficialCtaButton href={`/${locale}/download`} variant="primary">
+              {home.primaryCta}
+            </OfficialCtaButton>
+            <OfficialCtaButton href={`/${locale}/features`} variant="secondary">
+              {home.secondaryCta}
+            </OfficialCtaButton>
+          </div>
+
+          <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4 text-xs text-muted">
+            <div className="flex items-center gap-1.5">
+              <dt className="sr-only">Platform</dt>
+              <dd className="font-medium text-foreground">
+                {profile.minAndroidVersion}
+              </dd>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <dt className="sr-only">Architecture</dt>
+              <dd>{profile.architecture}</dd>
+            </div>
+            {profile.latestVersion ? (
+              <div className="flex items-center gap-1.5">
+                <dt className="sr-only">Version</dt>
+                <dd>v{profile.latestVersion}</dd>
+              </div>
+            ) : null}
+          </dl>
+        </HeroTextColumn>
+
+        {featuredScreenshot ? (
+          <HeroPhoneFrame>
+            <div className="relative p-3">
+              {/* Sudut vektor geometris khas kotak deteksi tepi ScanSaku */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 264 560"
+                fill="none"
+                className="pointer-events-none absolute inset-0 h-full w-full text-brand"
+              >
+                <path
+                  d="M2 20V8a6 6 0 0 1 6-6h12M244 2h12a6 6 0 0 1 6 6v12M2 540v12a6 6 0 0 0 6 6h12M262 540v12a6 6 0 0 1-6 6h-12"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <div className="w-full max-w-[240px] overflow-hidden rounded-[2rem] border border-border bg-surface-elevated p-2">
+                <Image
+                  src={featuredScreenshot.src}
+                  alt={featuredScreenshot.alt}
+                  width={featuredScreenshot.width}
+                  height={featuredScreenshot.height}
+                  className="h-auto w-full rounded-[1.5rem]"
+                  priority
+                  sizes="(max-width: 768px) 240px, 240px"
+                />
+              </div>
+            </div>
+          </HeroPhoneFrame>
+        ) : null}
+      </div>
+    </section>
+  );
+}

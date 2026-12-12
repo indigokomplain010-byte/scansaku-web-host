@@ -1,0 +1,54 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "plugins": [
+    "eslint",
+    "react",
+    "unicorn",
+    "oxc",
+    "typescript",
+    "nextjs",
+    "jsx-a11y"
+  ],
+  "ignorePatterns": [
+    ".next/**",
+    "node_modules/**",
+    "dist/**",
+    "figma-to-html/**",
+    "graphify-out/**",
+    "out/**",
+    "build/**",
+    "coverage/**",
+    "*.d.ts",
+    ".agents/**",
+    ".claude/**",
+    "specs/**",
+    ".specify/**",
+    "docs/**"
+  ],
+  "rules": {
+    "typescript/no-explicit-any": "off",
+    "typescript/no-empty-object-type": "off",
+    "typescript/no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "nextjs/no-img-element": "warn",
+    "nextjs/no-html-link-for-pages": "off"
+  },
+  "overrides": [
+    {
+      "files": ["tests/**/*.{ts,tsx}"],
+      "rules": {
+        "typescript/unbound-method": "off"
+      }
+    }
+  ]
+}
