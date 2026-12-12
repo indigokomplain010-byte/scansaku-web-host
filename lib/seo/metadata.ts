@@ -83,7 +83,7 @@ export function buildPageMetadata(locale: Locale, pageKey: PageKey): Metadata {
       url: canonicalUrl,
       images: [
         {
-          url: `${siteUrl}/images/og-scansaku.png`,
+          url: `${siteUrl}/${locale}/opengraph-image`,
           width: 1200,
           height: 630,
           alt: content.profile.name,
@@ -94,7 +94,7 @@ export function buildPageMetadata(locale: Locale, pageKey: PageKey): Metadata {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
-      images: [`${siteUrl}/images/og-scansaku.png`],
+      images: [`${siteUrl}/${locale}/opengraph-image`],
     },
   };
 }
@@ -107,7 +107,7 @@ export function buildUseCaseMetadata(locale: Locale, slug: string): Metadata {
 
   const siteUrl = getSiteUrl();
   const pair = getAllUseCasePairs().find(
-    (p) => p.idSlug === slug || p.enSlug === slug
+    (p) => p.idSlug === slug || p.enSlug === slug,
   );
   const idUrl = `${siteUrl}/id/use-cases/${pair?.idSlug ?? slug}`;
   const enUrl = `${siteUrl}/en/use-cases/${pair?.enSlug ?? slug}`;
@@ -135,7 +135,7 @@ export function buildUseCaseMetadata(locale: Locale, slug: string): Metadata {
       url: canonicalUrl,
       images: [
         {
-          url: `${siteUrl}/images/og-scansaku.png`,
+          url: `${siteUrl}/${locale}/opengraph-image`,
           width: 1200,
           height: 630,
           alt: "ScanSaku",
@@ -146,7 +146,7 @@ export function buildUseCaseMetadata(locale: Locale, slug: string): Metadata {
       card: "summary_large_image",
       title: guide.metaTitle,
       description: guide.metaDescription,
-      images: [`${siteUrl}/images/og-scansaku.png`],
+      images: [`${siteUrl}/${locale}/opengraph-image`],
     },
   };
 }

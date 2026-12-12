@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { OFFICIAL_SITE_CONFIG } from "@/lib/content/site-config";
 import type { Locale, SiteContent } from "@/lib/content/types";
 import {
   buildContactMailtoUri,
   buildGitHubIssueUri,
+  buildGmailComposeUri,
+  formatContactDraftText,
   validateContactForm,
   type ContactCategory,
   type ContactFormErrors,
@@ -63,8 +66,23 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
 
   const [actionLinks, setActionLinks] = useState<{
     mailto: string;
+    gmail: string;
+    draftText: string;
     issue?: string;
   } | null>(null);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
+    "idle"
+  );
+
+  const handleCopyDraft = async () => {
+    if (!actionLinks) return;
+    try {
+      await navigator.clipboard.writeText(actionLinks.draftText);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("error");
+    }
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -76,6 +94,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
     if (!result.valid) {
       setErrors(result.errors);
       setActionLinks(null);
+      setCopyStatus("idle");
 
       // Gulir dan fokuskan ke input pertama yang error agar pesan kesalahannya terlihat
       const fieldOrder: (keyof ContactFormErrors)[] = [
@@ -103,14 +122,21 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
     }
 
     setErrors({});
+    setCopyStatus("idle");
     const mailto = buildContactMailtoUri(result.sanitized);
+    const gmail = buildGmailComposeUri(result.sanitized);
+    const draftText = formatContactDraftText(result.sanitized);
     const issue =
       result.sanitized.category === "bug"
         ? buildGitHubIssueUri(result.sanitized)
         : undefined;
 
-    setActionLinks({ mailto, issue });
-    window.location.href = mailto;
+    setActionLinks({ mailto, gmail, draftText, issue });
+
+    // Gunakan klik anchor terprogram agar handler protokol mailto ditangani lebih stabil di Chromium
+    const trigger = document.createElement("a");
+    trigger.href = mailto;
+    trigger.click();
   };
 
   return (
@@ -291,20 +317,49 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
       {actionLinks ? (
         <output
           aria-live="polite"
-          className="block rounded-xl border border-border bg-surface p-3 text-xs leading-relaxed text-muted"
+          className="block space-y-3 rounded-xl border border-border bg-surface p-4 text-xs leading-relaxed text-muted"
         >
-          {locale === "id"
-            ? "Draf email telah disiapkan. Jika aplikasi email tidak terbuka otomatis, "
-            : "Your email draft is ready. If your mail app did not open automatically, "}
-          <a
-            href={actionLinks.mailto}
-            className="font-semibold text-brand-ink hover:underline"
-          >
+          <p>
             {locale === "id"
-              ? "klik di sini untuk membuka draf email"
-              : "click here to open the email draft"}
-          </a>
-          .
+              ? `Draf email untuk ${OFFICIAL_SITE_CONFIG.supportEmail} sudah disiapkan. Jika browser desktop tidak membuka aplikasi email otomatis, pilih salah satu cara berikut:`
+              : `Your email draft for ${OFFICIAL_SITE_CONFIG.supportEmail} is ready. If your desktop browser did not open a mail app automatically, choose one of the options below:`}
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={actionLinks.gmail}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[36px] items-center rounded-lg bg-brand px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              {locale === "id" ? "Buka di Gmail Web" : "Open in Gmail Web"}
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyDraft}
+              className="inline-flex min-h-[36px] cursor-pointer items-center rounded-lg border border-border bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              {copyStatus === "copied"
+                ? locale === "id"
+                  ? "Draf Tersalin"
+                  : "Draft Copied"
+                : copyStatus === "error"
+                  ? locale === "id"
+                    ? "Gagal Menyalin"
+                    : "Copy Failed"
+                  : locale === "id"
+                    ? "Salin Draf Pesan"
+                    : "Copy Email Draft"}
+            </button>
+
+            <a
+              href={actionLinks.mailto}
+              className="inline-flex min-h-[36px] items-center rounded-lg border border-border bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              {locale === "id" ? "Coba Aplikasi Email" : "Try Mail App"}
+            </a>
+          </div>
         </output>
       ) : null}
     </form>

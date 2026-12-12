@@ -90,19 +90,75 @@ export function validateContactForm(
   };
 }
 
-export function buildContactMailtoUri(input: ContactFormInput): string {
-  const subject = `[ScanSaku - ${input.category}] ${input.subject}`;
-  const body = [
+// Batas aman panjang URI mailto agar tidak ditolak handler protokol Chrome/Edge di Windows
+const MAX_MAILTO_URI_LENGTH = 1850;
+
+function formatContactSubject(input: ContactFormInput): string {
+  return `[ScanSaku - ${input.category}] ${input.subject}`;
+}
+
+function formatContactBody(input: ContactFormInput): string {
+  return [
     `Name: ${input.name}`,
     `Reply Email: ${input.email}`,
     `Topic: ${input.category}`,
     "",
     input.message,
   ].join("\n");
+}
 
-  return `mailto:${OFFICIAL_SITE_CONFIG.supportEmail}?subject=${encodeURIComponent(
+function fitEncodedBody(prefixLength: number, body: string, maxLength: number): string {
+  const fullEncoded = encodeURIComponent(body);
+  if (prefixLength + fullEncoded.length <= maxLength) {
+    return fullEncoded;
+  }
+
+  // Potong teks sumber secara bertahap sebelum di-encode agar urutan %XX tidak terpotong di tengah
+  const suffix = "...";
+  let low = 0;
+  let high = body.length;
+  let best = "";
+
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    const candidate = `${body.slice(0, mid).trimEnd()}${suffix}`;
+    const encoded = encodeURIComponent(candidate);
+    if (prefixLength + encoded.length <= maxLength) {
+      best = encoded;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+
+  return best || encodeURIComponent(suffix);
+}
+
+export function buildContactMailtoUri(input: ContactFormInput): string {
+  const subject = formatContactSubject(input);
+  const body = formatContactBody(input);
+  const prefix = `mailto:${OFFICIAL_SITE_CONFIG.supportEmail}?subject=${encodeURIComponent(
     subject
-  )}&body=${encodeURIComponent(body)}`;
+  )}&body=`;
+
+  return `${prefix}${fitEncodedBody(prefix.length, body, MAX_MAILTO_URI_LENGTH)}`;
+}
+
+export function buildGmailComposeUri(input: ContactFormInput): string {
+  const subject = formatContactSubject(input);
+  const body = formatContactBody(input);
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    OFFICIAL_SITE_CONFIG.supportEmail
+  )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function formatContactDraftText(input: ContactFormInput): string {
+  return [
+    `To: ${OFFICIAL_SITE_CONFIG.supportEmail}`,
+    `Subject: ${formatContactSubject(input)}`,
+    "",
+    formatContactBody(input),
+  ].join("\n");
 }
 
 export function buildGitHubIssueUri(input: ContactFormInput): string {

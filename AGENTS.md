@@ -21,6 +21,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 Official static-first, bilingual (`/id` default, `/en`) website for the Android app **ScanSaku** (`https://github.com/Arxy-Wins/ScanSaku`).
 
 ## Tech Stack
+
 - Next.js `16.5.1` (App Router, multiple root layouts, `globalNotFound`), React `19.3.1`, TypeScript `5` (strict)
 - Tailwind CSS `4` (`@tailwindcss/postcss`, CSS custom properties for light/dark theme via `data-theme`)
 - `framer-motion` `15.0.2` via `<LazyMotion features={loadMotionFeatures} strict>` + `framer-motion/m`
@@ -28,6 +29,7 @@ Official static-first, bilingual (`/id` default, `/en`) website for the Android 
 - Test runner: `@rstest/core` `0.12.6` (`rstest`, no Vitest)
 
 ## Commands
+
 - Dev: `pnpm dev`
 - Build: `pnpm build` (runs `oxlint --type-aware && next build`)
 - Lint: `pnpm lint` (`oxlint --type-aware`)
@@ -35,6 +37,7 @@ Official static-first, bilingual (`/id` default, `/en`) website for the Android 
 - Test: `pnpm test` (`rstest`)
 
 ## Architecture & Key Paths
+
 - `app/(root)/layout.tsx` & `app/(root)/page.tsx`: root redirect (`permanentRedirect("/id")`)
 - `app/global-not-found.tsx`: 404 handler (`noindex, nofollow`)
 - `app/[locale]/layout.tsx`: locale root layout (`<html lang={locale}>`, Geist Sans only with `display: "swap"`, `THEME_INIT_SCRIPT`, `MotionProvider`, `SplashPreloader`, `SiteHeader`, `SiteFooter`)
@@ -50,6 +53,7 @@ Official static-first, bilingual (`/id` default, `/en`) website for the Android 
 - Specs & Constitution: `.specify/memory/constitution.md`, `specs/001-scansaku-official-website/`
 
 ## Conventions & Boundaries
+
 - **Content integrity (mandatory):** Single Android app only. Never fabricate features, ratings, user counts, download links, or developer identities. Only use verified facts from `docs/README-ScanSaku.md` and real app screenshots.
 - **Bilingual parity:** Update `id.ts`/`en.ts`, `screenshots-id.ts`/`screenshots-en.ts`, and `use-cases.ts` together. Keep copy concise and free of AI-slop filler or em-dashes (`—`).
 - **Naming & comments:** English for identifiers (variables, functions, types, classes); Indonesian for code comments.
@@ -57,4 +61,3 @@ Official static-first, bilingual (`/id` default, `/en`) website for the Android 
 - **Motion:** Always import `* as m from "framer-motion/m"` inside `MotionProvider` (`LazyMotion strict`). Do not import full `motion` eagerly. Use CSS `@keyframes` (`scan-vertical`, `scan-progress`) for frame-0 loader animations.
 - **Images, caching & security:** `next.config.ts` uses `images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2678400 }`, `Cache-Control` headers for `/images/*` and `/favicon/*`, and `Content-Security-Policy-Report-Only`. Set accurate `sizes` on `next/image` (e.g. `sizes="220px"` for `max-w-[220px]` cards), use `serializeJsonLd` for JSON-LD scripts, and keep `rel="noopener noreferrer"` on `target="_blank"` links.
 - **Verification before done:** Run `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm test`.
-
