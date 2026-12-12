@@ -2,6 +2,8 @@ import { describe, expect, it } from "@rstest/core";
 import {
   buildContactMailtoUri,
   buildGitHubIssueUri,
+  buildGmailComposeUri,
+  formatContactDraftText,
   sanitizeSingleLine,
   validateContactForm,
 } from "@/lib/validation/contact";
@@ -73,5 +75,44 @@ describe("contact validation & URI sanitization", () => {
     expect(
       issue.startsWith("https://github.com/Arxy-Wins/ScanSaku/issues/new?title=")
     ).toBe(true);
+
+    const gmail = buildGmailComposeUri({
+      name: "Siti",
+      email: "siti@example.com",
+      category: "suggestion",
+      subject: "Saran Mode Gelap",
+      message: "Mohon tambah opsi kontras lebih tinggi pada filter.",
+    });
+
+    expect(
+      gmail.startsWith(
+        "https://mail.google.com/mail/?view=cm&fs=1&to=scansaku.official%40gmail.com&su="
+      )
+    ).toBe(true);
+    expect(gmail).toContain("Saran%20Mode%20Gelap");
+
+    const draft = formatContactDraftText({
+      name: "Siti",
+      email: "siti@example.com",
+      category: "suggestion",
+      subject: "Saran Mode Gelap",
+      message: "Mohon tambah opsi kontras lebih tinggi.",
+    });
+    expect(draft).toContain("To: scansaku.official@gmail.com");
+    expect(draft).toContain("Subject: [ScanSaku - suggestion] Saran Mode Gelap");
+    expect(draft).toContain("Mohon tambah opsi kontras lebih tinggi.");
+  });
+
+  it("caps long mailto URIs to stay within desktop protocol limits", () => {
+    const mailto = buildContactMailtoUri({
+      name: "Pengguna ScanSaku",
+      email: "user@example.com",
+      category: "question",
+      subject: "Pertanyaan tentang ekspor dokumen multi halaman",
+      message: "Halo ScanSaku\n".repeat(160),
+    });
+
+    expect(mailto.length).toBeLessThanOrEqual(1850);
+    expect(() => decodeURIComponent(mailto)).not.toThrow();
   });
 });
