@@ -1,4 +1,4 @@
-<p align="center">
+<p align="center"> 
   <img src="public/images/scansaku-logo.svg" alt="Logo ScanSaku" width="108" />
 </p>
 
