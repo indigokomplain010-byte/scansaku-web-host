@@ -42,7 +42,7 @@ Official static-first, bilingual (`/id` default, `/en`) website for the Android 
 - `app/[locale]/`: `page.tsx`, `features`, `screenshots`, `about`, `how-to-use`, `updates`, `download`, `contact`, `privacy`, `use-cases/[slug]`
 - SEO routes: `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts`, `app/llms-full.txt/route.ts`, `app/[locale]/opengraph-image.tsx`
 - Content (no DB / no runtime CMS): `lib/content/site-config.ts`, `id.ts`, `en.ts`, `screenshots-id.ts`, `screenshots-en.ts`, `use-cases.ts`, `types.ts`, `index.ts`
-- SEO helpers: `lib/seo/metadata.ts`, `lib/seo/json-ld.ts`, `lib/seo/site-url.ts`
+- SEO helpers: `lib/seo/metadata.ts`, `lib/seo/json-ld.ts` (`serializeJsonLd`), `lib/seo/site-url.ts` (`.env.example` -> `NEXT_PUBLIC_SITE_URL`)
 - Validation: `lib/validation/contact.ts`, `lib/validation/urls.ts`
 - Motion runtime: `lib/motion-features.ts` (async `domMax` export for `LazyMotion`)
 - Tests: `tests/contact-validation.test.ts`, `tests/content-integrity.test.ts`
@@ -51,10 +51,10 @@ Official static-first, bilingual (`/id` default, `/en`) website for the Android 
 
 ## Conventions & Boundaries
 - **Content integrity (mandatory):** Single Android app only. Never fabricate features, ratings, user counts, download links, or developer identities. Only use verified facts from `docs/README-ScanSaku.md` and real app screenshots.
-- **Bilingual parity:** Update `id.ts`/`en.ts` and `screenshots-id.ts`/`screenshots-en.ts` together. Keep copy concise and free of AI-slop filler or em-dashes (`—`).
+- **Bilingual parity:** Update `id.ts`/`en.ts`, `screenshots-id.ts`/`screenshots-en.ts`, and `use-cases.ts` together. Keep copy concise and free of AI-slop filler or em-dashes (`—`).
 - **Naming & comments:** English for identifiers (variables, functions, types, classes); Indonesian for code comments.
 - **Modularity:** Keep files focused and under 500 lines. No new dependencies without approval.
 - **Motion:** Always import `* as m from "framer-motion/m"` inside `MotionProvider` (`LazyMotion strict`). Do not import full `motion` eagerly. Use CSS `@keyframes` (`scan-vertical`, `scan-progress`) for frame-0 loader animations.
-- **Images & config:** `next.config.ts` uses `images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2678400 }` and `Cache-Control` headers for `/images/*` and `/favicon/*`. Set accurate `sizes` on `next/image` (e.g. `sizes="220px"` for `max-w-[220px]` cards) so Next.js retains `384w` candidates.
+- **Images, caching & security:** `next.config.ts` uses `images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2678400 }`, `Cache-Control` headers for `/images/*` and `/favicon/*`, and `Content-Security-Policy-Report-Only`. Set accurate `sizes` on `next/image` (e.g. `sizes="220px"` for `max-w-[220px]` cards), use `serializeJsonLd` for JSON-LD scripts, and keep `rel="noopener noreferrer"` on `target="_blank"` links.
 - **Verification before done:** Run `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm test`.
 
