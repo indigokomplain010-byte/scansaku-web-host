@@ -13,6 +13,7 @@
     "lint": "oxlint --type-aware",
     "test": "rstest",
     "test:watch": "rstest --watch",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "tunnel": "cloudflared tunnel --url http://localhost:3000"
   },
   "dependencies": {

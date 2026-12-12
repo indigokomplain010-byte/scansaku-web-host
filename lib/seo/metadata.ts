@@ -37,6 +37,17 @@ const KEYWORDS_BY_LOCALE: Record<Locale, string[]> = {
   ],
 };
 
+const DEFAULT_ROBOTS: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+  },
+};
+
 export function buildPageMetadata(locale: Locale, pageKey: PageKey): Metadata {
   const content = getContent(locale);
   const page = content.pages[pageKey];
@@ -50,16 +61,7 @@ export function buildPageMetadata(locale: Locale, pageKey: PageKey): Metadata {
     title: pageKey === "home" ? { absolute: page.title } : page.title,
     description: page.description,
     keywords: KEYWORDS_BY_LOCALE[locale],
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
+    robots: DEFAULT_ROBOTS,
     alternates: {
       canonical: canonicalUrl,
       languages: {
@@ -115,6 +117,7 @@ export function buildUseCaseMetadata(locale: Locale, slug: string): Metadata {
     title: guide.metaTitle,
     description: guide.metaDescription,
     keywords: KEYWORDS_BY_LOCALE[locale],
+    robots: DEFAULT_ROBOTS,
     alternates: {
       canonical: canonicalUrl,
       languages: {
