@@ -18,7 +18,7 @@ export const OFFICIAL_SITE_CONFIG = {
   newIssueUrl: "https://github.com/Arxy-Wins/ScanSaku/issues/new",
   supportEmail: "scansaku.official@gmail.com",
   donationUrl: "https://trakteer.id/zqib81jggendbvumrcyu/tip?open=true",
-  // Versi 1.0 terverifikasi dari tampilan Pengaturan aplikasi (ss-10.jpg)
+  // Versi 1.0 terverifikasi dari tampilan Pengaturan aplikasi (ss-10.webp)
   latestVersion: "1.0",
   // Ukuran APK belum tercantum di README resmi -> tetap null (jujur, tidak dikarang)
   apkSizeLabel: null,

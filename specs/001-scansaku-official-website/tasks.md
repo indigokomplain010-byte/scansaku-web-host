@@ -1,5 +1,4 @@
 ---
-
 description: "Task list for ScanSaku Official Website (scansaku-web)"
 ---
 
@@ -22,10 +21,10 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **Purpose**: Project configuration, design tokens, security headers, and test runner readiness without breaking existing setup.
 
-- [X] T001 Configure ScanSaku brand color tokens (`#2563EB` primary, `#3DDC84` Android accent, light/dark surfaces) in `app/globals.css`
-- [X] T002 [P] Configure security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.ts`
-- [X] T003 [P] Verify and configure Vitest test runner (`vitest.config.ts` and `devDependencies` in `package.json`) for `npm run test`
-- [X] T004 [P] Copy verified `docs/logo.svg` to `public/images/scansaku-logo.svg`, wire existing `public/favicon/` icons and `site.webmanifest` in `app/layout.tsx`, and verify existing 10 real screenshots in `public/images/screenshot/ss-1.jpg`–`ss-10.jpg`
+- [x] T001 Configure ScanSaku brand color tokens (`#2563EB` primary, `#3DDC84` Android accent, light/dark surfaces) in `app/globals.css`
+- [x] T002 [P] Configure security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.ts`
+- [x] T003 [P] Verify and configure Vitest test runner (`vitest.config.ts` and `devDependencies` in `package.json`) for `npm run test`
+- [x] T004 [P] Copy verified `docs/logo.svg` to `public/images/scansaku-logo.svg`, wire existing `public/favicon/` icons and `site.webmanifest` in `app/layout.tsx`, and verify existing 10 real screenshots in `public/images/screenshot/ss-1.webp`–`ss-10.webp`
 
 ---
 
@@ -35,18 +34,18 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **⚠️ CRITICAL**: No user story page work can begin until this phase is complete.
 
-- [X] T005 Define TypeScript domain interfaces (`Locale`, `ApplicationProfile`, `FeatureCategory`, `FeatureItem`, `ScreenshotAsset`, `ReleaseNote`, `GuideStep`, `FaqItem`, `PrivacySection`) citing `data-model.md` in `lib/content/types.ts`
-- [X] T006 [P] Implement official URL allowlist validator (`github.com/Arxy-Wins/ScanSaku`, `trakteer.id/zqib81jggendbvumrcyu`, `mailto:scansaku.official@gmail.com`) in `lib/validation/urls.ts`
-- [X] T007 [P] Create shared verified app constants (`ApplicationProfile.name`, `ApplicationProfile.repoUrl`, `ApplicationProfile.releasesUrl`, `ApplicationProfile.latestApkUrl`, `ApplicationProfile.issuesUrl`, `ApplicationProfile.supportEmail`, `ApplicationProfile.donationUrl` per `data-model.md`) in `lib/content/site-config.ts`
-- [X] T008 Author complete Indonesian content (`ApplicationProfile`, `FeatureCategory`, `ScreenshotAsset` referencing `/images/screenshot/ss-1.jpg`–`ss-10.jpg`, `ReleaseNote`, `GuideStep`, `FaqItem`, `PrivacySection` per `data-model.md`) in `lib/content/id.ts`
-- [X] T009 [P] Author complete English content with strict bilingual parity to `id.ts` (citing `data-model.md`) in `lib/content/en.ts`
-- [X] T010 Create `getContent(locale)` and `isValidLocale` helper in `lib/content/index.ts`
-- [X] T011 [P] Implement per-route SEO metadata builder (`title`, `description`, `alternates.canonical`, `alternates.languages`, `openGraph`) in `lib/seo/metadata.ts`
-- [X] T012 [P] Implement factual JSON-LD `SoftwareApplication` generator (excluding unverified `aggregateRating` or user counts) in `lib/seo/json-ld.ts`
-- [X] T013 [P] Create reusable UI primitives (`SectionHeader`, `Badge`, `OfficialCtaButton`) in `components/ui/SectionHeader.tsx`, `components/ui/Badge.tsx`, and `components/ui/OfficialCtaButton.tsx`
-- [X] T014 [P] Build `LanguageSwitcher` client component, `SiteHeader` (desktop + mobile menu), and `SiteFooter` in `components/layout/LanguageSwitcher.tsx`, `components/layout/SiteHeader.tsx`, and `components/layout/SiteFooter.tsx`
-- [X] T015 Implement root redirect `/` → `/id` in `app/page.tsx` and `[locale]` layout (`generateStaticParams`, skip-to-content link, `SiteHeader`, `SiteFooter`) in `app/[locale]/layout.tsx`
-- [X] T016 [P] Implement `app/sitemap.ts` and `app/robots.ts` covering all 18 bilingual routes
+- [x] T005 Define TypeScript domain interfaces (`Locale`, `ApplicationProfile`, `FeatureCategory`, `FeatureItem`, `ScreenshotAsset`, `ReleaseNote`, `GuideStep`, `FaqItem`, `PrivacySection`) citing `data-model.md` in `lib/content/types.ts`
+- [x] T006 [P] Implement official URL allowlist validator (`github.com/Arxy-Wins/ScanSaku`, `trakteer.id/zqib81jggendbvumrcyu`, `mailto:scansaku.official@gmail.com`) in `lib/validation/urls.ts`
+- [x] T007 [P] Create shared verified app constants (`ApplicationProfile.name`, `ApplicationProfile.repoUrl`, `ApplicationProfile.releasesUrl`, `ApplicationProfile.latestApkUrl`, `ApplicationProfile.issuesUrl`, `ApplicationProfile.supportEmail`, `ApplicationProfile.donationUrl` per `data-model.md`) in `lib/content/site-config.ts`
+- [x] T008 Author complete Indonesian content (`ApplicationProfile`, `FeatureCategory`, `ScreenshotAsset` referencing `/images/screenshot/ss-1.webp`–`ss-10.webp`, `ReleaseNote`, `GuideStep`, `FaqItem`, `PrivacySection` per `data-model.md`) in `lib/content/id.ts`
+- [x] T009 [P] Author complete English content with strict bilingual parity to `id.ts` (citing `data-model.md`) in `lib/content/en.ts`
+- [x] T010 Create `getContent(locale)` and `isValidLocale` helper in `lib/content/index.ts`
+- [x] T011 [P] Implement per-route SEO metadata builder (`title`, `description`, `alternates.canonical`, `alternates.languages`, `openGraph`) in `lib/seo/metadata.ts`
+- [x] T012 [P] Implement factual JSON-LD `SoftwareApplication` generator (excluding unverified `aggregateRating` or user counts) in `lib/seo/json-ld.ts`
+- [x] T013 [P] Create reusable UI primitives (`SectionHeader`, `Badge`, `OfficialCtaButton`) in `components/ui/SectionHeader.tsx`, `components/ui/Badge.tsx`, and `components/ui/OfficialCtaButton.tsx`
+- [x] T014 [P] Build `LanguageSwitcher` client component, `SiteHeader` (desktop + mobile menu), and `SiteFooter` in `components/layout/LanguageSwitcher.tsx`, `components/layout/SiteHeader.tsx`, and `components/layout/SiteFooter.tsx`
+- [x] T015 Implement root redirect `/` → `/id` in `app/page.tsx` and `[locale]` layout (`generateStaticParams`, skip-to-content link, `SiteHeader`, `SiteFooter`) in `app/[locale]/layout.tsx`
+- [x] T016 [P] Implement `app/sitemap.ts` and `app/robots.ts` covering all 18 bilingual routes
 
 **Checkpoint**: Foundation ready — user story implementation can now proceed in parallel.
 
@@ -58,10 +57,10 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **Independent Test**: Buka `/id` (dan `/en`), klik CTA Download utama menuju `/id/download`, verifikasi tautan APK resmi GitHub Releases, syarat `Android 10+` & `64-bit (arm64)`, serta fallback jujur saat versi/ukuran belum tersedia.
 
-- [X] T017 [P] [US1] Build `HeroSection` component (app name, tagline, description, logo, optional real screenshot preview, Download CTA) in `components/sections/HeroSection.tsx`
-- [X] T018 [P] [US1] Build `FeatureHighlightGrid` component supporting summary mode (Homepage) and full mode (Features page) in `components/sections/FeatureHighlightGrid.tsx`
-- [X] T019 [US1] Implement Homepage (`/[locale]`) combining `HeroSection`, `FeatureHighlightGrid` summary, privacy highlights, and factual JSON-LD in `app/[locale]/page.tsx`
-- [X] T020 [US1] Implement Download Page (`/[locale]/download`) displaying `ApplicationProfile.iconPath`, `ApplicationProfile.minAndroidVersion`, `ApplicationProfile.architecture`, `ApplicationProfile.latestApkUrl`, `ApplicationProfile.releasesUrl`, honest fallback for nullable `ApplicationProfile.latestVersion` and `ApplicationProfile.apkSizeLabel` (citing `data-model.md`), plus security & install instructions in `app/[locale]/download/page.tsx`
+- [x] T017 [P] [US1] Build `HeroSection` component (app name, tagline, description, logo, optional real screenshot preview, Download CTA) in `components/sections/HeroSection.tsx`
+- [x] T018 [P] [US1] Build `FeatureHighlightGrid` component supporting summary mode (Homepage) and full mode (Features page) in `components/sections/FeatureHighlightGrid.tsx`
+- [x] T019 [US1] Implement Homepage (`/[locale]`) combining `HeroSection`, `FeatureHighlightGrid` summary, privacy highlights, and factual JSON-LD in `app/[locale]/page.tsx`
+- [x] T020 [US1] Implement Download Page (`/[locale]/download`) displaying `ApplicationProfile.iconPath`, `ApplicationProfile.minAndroidVersion`, `ApplicationProfile.architecture`, `ApplicationProfile.latestApkUrl`, `ApplicationProfile.releasesUrl`, honest fallback for nullable `ApplicationProfile.latestVersion` and `ApplicationProfile.apkSizeLabel` (citing `data-model.md`), plus security & install instructions in `app/[locale]/download/page.tsx`
 
 **Checkpoint**: User Story 1 (MVP) is independently functional and testable.
 
@@ -73,9 +72,9 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **Independent Test**: Buka `/id/features` dan `/id/screenshots` (serta versi `/en`), verifikasi 4 kategori fitur sesuai README, uji buka/tutup lightbox screenshot dengan klik & keyboard (`Escape`), dan verifikasi empty-state jujur bila `screenshots.length === 0`.
 
-- [X] T021 [US2] Implement App Features page (`/[locale]/features`) rendering all 4 `FeatureCategory` groups (`scan`, `edit`, `share`, `organize`) and optional `FeatureItem.screenshotId` references (citing `data-model.md`) in `app/[locale]/features/page.tsx`
-- [X] T022 [P] [US2] Build keyboard-accessible `ScreenshotGallery` client component with lightbox preview and empty-state fallback (`screenshots.length === 0`) citing `ScreenshotAsset.src`, `ScreenshotAsset.alt`, `ScreenshotAsset.width`, `ScreenshotAsset.height`, and `ScreenshotAsset.order` (`data-model.md`) in `components/sections/ScreenshotGallery.tsx`
-- [X] T023 [US2] Implement App Screenshots page (`/[locale]/screenshots`) in `app/[locale]/screenshots/page.tsx`
+- [x] T021 [US2] Implement App Features page (`/[locale]/features`) rendering all 4 `FeatureCategory` groups (`scan`, `edit`, `share`, `organize`) and optional `FeatureItem.screenshotId` references (citing `data-model.md`) in `app/[locale]/features/page.tsx`
+- [x] T022 [P] [US2] Build keyboard-accessible `ScreenshotGallery` client component with lightbox preview and empty-state fallback (`screenshots.length === 0`) citing `ScreenshotAsset.src`, `ScreenshotAsset.alt`, `ScreenshotAsset.width`, `ScreenshotAsset.height`, and `ScreenshotAsset.order` (`data-model.md`) in `components/sections/ScreenshotGallery.tsx`
+- [x] T023 [US2] Implement App Screenshots page (`/[locale]/screenshots`) in `app/[locale]/screenshots/page.tsx`
 
 **Checkpoint**: User Stories 1 and 2 are both independently functional.
 
@@ -87,9 +86,9 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **Independent Test**: Buka `/id/how-to-use` (dan `/en/how-to-use`), verifikasi langkah instalasi APK, 4 langkah penggunaan utama, dan buka/tutup item FAQ dengan keyboard/klik.
 
-- [X] T024 [P] [US3] Build `GuideStepsList` component rendering `GuideStep.group` (`install` and `usage`), `GuideStep.stepNumber`, and `GuideStep.tip` (citing `data-model.md`) in `components/sections/GuideStepsList.tsx`
-- [X] T025 [P] [US3] Build `FaqAccordion` client component grouped by `FaqItem.category` (`install`, `usage`, `privacy`, `troubleshooting` per `data-model.md`) in `components/sections/FaqAccordion.tsx`
-- [X] T026 [US3] Implement How To Use page (`/[locale]/how-to-use`) in `app/[locale]/how-to-use/page.tsx`
+- [x] T024 [P] [US3] Build `GuideStepsList` component rendering `GuideStep.group` (`install` and `usage`), `GuideStep.stepNumber`, and `GuideStep.tip` (citing `data-model.md`) in `components/sections/GuideStepsList.tsx`
+- [x] T025 [P] [US3] Build `FaqAccordion` client component grouped by `FaqItem.category` (`install`, `usage`, `privacy`, `troubleshooting` per `data-model.md`) in `components/sections/FaqAccordion.tsx`
+- [x] T026 [US3] Implement How To Use page (`/[locale]/how-to-use`) in `app/[locale]/how-to-use/page.tsx`
 
 **Checkpoint**: User Story 3 is independently functional.
 
@@ -101,10 +100,10 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **Independent Test**: Buka `/id/about`, `/id/privacy`, dan `/id/updates` (serta `/en/*`), verifikasi konsistensi fakta terhadap `README-ScanSaku.md` tanpa klaim atau identitas developer fiktif.
 
-- [X] T027 [P] [US4] Build `ReleaseTimeline` component rendering `ReleaseNote.version`, `ReleaseNote.releaseDate`, `ReleaseNote.releaseUrl`, `ReleaseNote.apkSizeLabel` and honest empty-state link to `releasesUrl` (citing `data-model.md`) in `components/sections/ReleaseTimeline.tsx`
-- [X] T028 [P] [US4] Implement About Application page (`/[locale]/about`) displaying `ApplicationProfile.techStack`, `ApplicationProfile.licenseName`, `ApplicationProfile.licenseSummary`, and `ApplicationProfile.repoUrl` (citing `data-model.md`) in `app/[locale]/about/page.tsx`
-- [X] T029 [P] [US4] Implement Privacy Policy page (`/[locale]/privacy`) rendering `PrivacySection.id` and `PrivacySection.points` (citing `data-model.md`) in `app/[locale]/privacy/page.tsx`
-- [X] T030 [US4] Implement App Updates page (`/[locale]/updates`) in `app/[locale]/updates/page.tsx`
+- [x] T027 [P] [US4] Build `ReleaseTimeline` component rendering `ReleaseNote.version`, `ReleaseNote.releaseDate`, `ReleaseNote.releaseUrl`, `ReleaseNote.apkSizeLabel` and honest empty-state link to `releasesUrl` (citing `data-model.md`) in `components/sections/ReleaseTimeline.tsx`
+- [x] T028 [P] [US4] Implement About Application page (`/[locale]/about`) displaying `ApplicationProfile.techStack`, `ApplicationProfile.licenseName`, `ApplicationProfile.licenseSummary`, and `ApplicationProfile.repoUrl` (citing `data-model.md`) in `app/[locale]/about/page.tsx`
+- [x] T029 [P] [US4] Implement Privacy Policy page (`/[locale]/privacy`) rendering `PrivacySection.id` and `PrivacySection.points` (citing `data-model.md`) in `app/[locale]/privacy/page.tsx`
+- [x] T030 [US4] Implement App Updates page (`/[locale]/updates`) in `app/[locale]/updates/page.tsx`
 
 **Checkpoint**: User Story 4 is independently functional.
 
@@ -116,10 +115,10 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **Independent Test**: Buka `/id/contact` (dan `/en/contact`), uji input invalid (pesan error muncul) dan input valid (menghasilkan `mailto:` terenkode aman / tautan GitHub Issues untuk kategori bug).
 
-- [X] T031 [P] [US5] Implement client-side contact form validation, control-character sanitization, and `mailto:` / GitHub Issues URI builders in `lib/validation/contact.ts`
-- [X] T032 [P] [US5] Write unit tests (positive & negative cases) for contact validation & URI sanitization in `tests/contact-validation.test.ts`
-- [X] T033 [US5] Build `ContactForm` client component in `components/sections/ContactForm.tsx`
-- [X] T034 [US5] Implement Contact & Support page (`/[locale]/contact`) displaying `ApplicationProfile.supportEmail`, `ApplicationProfile.issuesUrl`, `ApplicationProfile.donationUrl` (citing `data-model.md`), quick FAQ, and `ContactForm` in `app/[locale]/contact/page.tsx`
+- [x] T031 [P] [US5] Implement client-side contact form validation, control-character sanitization, and `mailto:` / GitHub Issues URI builders in `lib/validation/contact.ts`
+- [x] T032 [P] [US5] Write unit tests (positive & negative cases) for contact validation & URI sanitization in `tests/contact-validation.test.ts`
+- [x] T033 [US5] Build `ContactForm` client component in `components/sections/ContactForm.tsx`
+- [x] T034 [US5] Implement Contact & Support page (`/[locale]/contact`) displaying `ApplicationProfile.supportEmail`, `ApplicationProfile.issuesUrl`, `ApplicationProfile.donationUrl` (citing `data-model.md`), quick FAQ, and `ContactForm` in `app/[locale]/contact/page.tsx`
 
 **Checkpoint**: User Story 5 is independently functional.
 
@@ -131,8 +130,8 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **Independent Test**: Jalankan `npm run test` untuk memastikan seluruh data `id`/`en` sinkron, seluruh URL eksternal lolos allowlist resmi, dan panduan pembaruan konten tersedia.
 
-- [X] T035 [P] [US6] Write automated content integrity tests verifying `id`/`en` parity, official URL allowlist compliance, and zero fabricated fields in `tests/content-integrity.test.ts`
-- [X] T036 [P] [US6] Document structured content update workflow (updating releases, screenshots, FAQs in `lib/content/`) in `README.md`
+- [x] T035 [P] [US6] Write automated content integrity tests verifying `id`/`en` parity, official URL allowlist compliance, and zero fabricated fields in `tests/content-integrity.test.ts`
+- [x] T036 [P] [US6] Document structured content update workflow (updating releases, screenshots, FAQs in `lib/content/`) in `README.md`
 
 **Checkpoint**: User Story 6 is independently verified.
 
@@ -142,10 +141,10 @@ description: "Task list for ScanSaku Official Website (scansaku-web)"
 
 **Purpose**: Final validation across all user stories per `quickstart.md` and project constitution.
 
-- [X] T037 Run `npx tsc --noEmit`, `npm run lint`, `npm run lint:eslint`, and `npm run test` and resolve any issues
-- [X] T038 Run `npm run build` to verify static generation (SSG) of all 18 bilingual routes, `/sitemap.xml`, and `/robots.txt`
-- [X] T039 Verify responsive layouts (`360px`, `768px`, `1280px+`), keyboard accessibility, SEO metadata, and security headers per `specs/001-scansaku-official-website/quickstart.md`
-- [X] T040 Audit all created/modified modules to confirm file size < 500 lines and clean up any unused starter template references
+- [x] T037 Run `npx tsc --noEmit`, `npm run lint`, `npm run lint:eslint`, and `npm run test` and resolve any issues
+- [x] T038 Run `npm run build` to verify static generation (SSG) of all 18 bilingual routes, `/sitemap.xml`, and `/robots.txt`
+- [x] T039 Verify responsive layouts (`360px`, `768px`, `1280px+`), keyboard accessibility, SEO metadata, and security headers per `specs/001-scansaku-official-website/quickstart.md`
+- [x] T040 Audit all created/modified modules to confirm file size < 500 lines and clean up any unused starter template references
 
 ---
 

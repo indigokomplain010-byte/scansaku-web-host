@@ -16,6 +16,34 @@ interface ContactFormProps {
   formNote: string;
 }
 
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p
+      id={id}
+      role="alert"
+      className="mt-1.5 flex items-start gap-1.5 text-xs text-red-600 dark:text-red-400"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="mt-0.5 shrink-0"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4M12 16h.01" />
+      </svg>
+      <span>{message}</span>
+    </p>
+  );
+}
+
 export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -32,6 +60,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
       return next;
     });
   };
+
   const [actionLinks, setActionLinks] = useState<{
     mailto: string;
     issue?: string;
@@ -96,13 +125,18 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             htmlFor="contact-name"
             className="block text-sm font-medium text-foreground"
           >
-            {labels.name}
+            {labels.name}{" "}
+            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+              *
+            </span>
           </label>
           <input
             id="contact-name"
             name="name"
             type="text"
             required
+            aria-required="true"
+            autoComplete="name"
             maxLength={80}
             value={name}
             onChange={(e) => {
@@ -111,16 +145,9 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             }}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className="mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus:outline-none"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           />
-          {errors.name ? (
-            <p
-              id="contact-name-error"
-              className="mt-1 text-xs text-red-600 dark:text-red-400"
-            >
-              {errors.name}
-            </p>
-          ) : null}
+          <FieldError id="contact-name-error" message={errors.name} />
         </div>
 
         <div>
@@ -128,13 +155,18 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             htmlFor="contact-email"
             className="block text-sm font-medium text-foreground"
           >
-            {labels.email}
+            {labels.email}{" "}
+            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+              *
+            </span>
           </label>
           <input
             id="contact-email"
             name="email"
             type="email"
             required
+            aria-required="true"
+            autoComplete="email"
             maxLength={120}
             value={email}
             onChange={(e) => {
@@ -143,16 +175,9 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             }}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className="mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus:outline-none"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           />
-          {errors.email ? (
-            <p
-              id="contact-email-error"
-              className="mt-1 text-xs text-red-600 dark:text-red-400"
-            >
-              {errors.email}
-            </p>
-          ) : null}
+          <FieldError id="contact-email-error" message={errors.email} />
         </div>
       </div>
 
@@ -169,7 +194,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             name="category"
             value={category}
             onChange={(e) => setCategory(e.target.value as ContactCategory)}
-            className="mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus:outline-none"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <option value="question">{labels.categories.question}</option>
             <option value="suggestion">{labels.categories.suggestion}</option>
@@ -182,13 +207,17 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             htmlFor="contact-subject"
             className="block text-sm font-medium text-foreground"
           >
-            {labels.subject}
+            {labels.subject}{" "}
+            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+              *
+            </span>
           </label>
           <input
             id="contact-subject"
             name="subject"
             type="text"
             required
+            aria-required="true"
             maxLength={120}
             value={subject}
             onChange={(e) => {
@@ -196,17 +225,12 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
               clearFieldError("subject");
             }}
             aria-invalid={Boolean(errors.subject)}
-            aria-describedby={errors.subject ? "contact-subject-error" : undefined}
-            className="mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus:outline-none"
+            aria-describedby={
+              errors.subject ? "contact-subject-error" : undefined
+            }
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           />
-          {errors.subject ? (
-            <p
-              id="contact-subject-error"
-              className="mt-1 text-xs text-red-600 dark:text-red-400"
-            >
-              {errors.subject}
-            </p>
-          ) : null}
+          <FieldError id="contact-subject-error" message={errors.subject} />
         </div>
       </div>
 
@@ -216,15 +240,21 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             htmlFor="contact-message"
             className="block text-sm font-medium text-foreground"
           >
-            {labels.message}
+            {labels.message}{" "}
+            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+              *
+            </span>
           </label>
-          <span className="text-xs text-muted">{message.length}/2000</span>
+          <span className="text-xs tabular-nums text-muted">
+            {message.length}/2000
+          </span>
         </div>
         <textarea
           id="contact-message"
           name="message"
           rows={5}
           required
+          aria-required="true"
           maxLength={2000}
           value={message}
           onChange={(e) => {
@@ -233,22 +263,15 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
           }}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className="mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         />
-        {errors.message ? (
-          <p
-            id="contact-message-error"
-            className="mt-1 text-xs text-red-600 dark:text-red-400"
-          >
-            {errors.message}
-          </p>
-        ) : null}
+        <FieldError id="contact-message-error" message={errors.message} />
       </div>
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
         <button
           type="submit"
-          className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           {labels.submitEmail}
         </button>
@@ -258,7 +281,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             href={actionLinks.issue}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-xl border border-border bg-surface-elevated px-5 py-3 text-sm font-semibold text-foreground hover:bg-surface"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-surface-elevated px-5 py-3 text-sm font-semibold text-foreground hover:bg-surface"
           >
             {labels.submitIssue}
           </a>
@@ -266,7 +289,10 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
       </div>
 
       {actionLinks ? (
-        <p className="rounded-xl border border-border bg-surface p-3 text-xs leading-relaxed text-muted">
+        <output
+          aria-live="polite"
+          className="block rounded-xl border border-border bg-surface p-3 text-xs leading-relaxed text-muted"
+        >
           {locale === "id"
             ? "Draf email telah disiapkan. Jika aplikasi email tidak terbuka otomatis, "
             : "Your email draft is ready. If your mail app did not open automatically, "}
@@ -274,10 +300,12 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             href={actionLinks.mailto}
             className="font-semibold text-brand-ink hover:underline"
           >
-            {locale === "id" ? "klik di sini untuk membuka draf email" : "click here to open the email draft"}
+            {locale === "id"
+              ? "klik di sini untuk membuka draf email"
+              : "click here to open the email draft"}
           </a>
           .
-        </p>
+        </output>
       ) : null}
     </form>
   );

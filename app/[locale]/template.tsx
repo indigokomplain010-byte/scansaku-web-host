@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useEffect, useState, type ReactNode } from "react";
 import { LoadingState } from "@/components/ui/LoadingState";
 
@@ -22,7 +23,7 @@ export default function LocaleTemplate({ children }: { children: ReactNode }) {
       return;
     }
 
-    const duration = reducedMotion ? 150 : 500;
+    const duration = reducedMotion ? 100 : 350;
     const timer = window.setTimeout(() => {
       setIsLoading(false);
     }, duration);
@@ -30,28 +31,22 @@ export default function LocaleTemplate({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [reducedMotion]);
 
+  if (isLoading) {
+    return (
+      <div key="route-loading">
+        <LoadingState />
+      </div>
+    );
+  }
+
   return (
-    <AnimatePresence mode="wait">
-      {isLoading ? (
-        <motion.div
-          key="route-loading"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-        >
-          <LoadingState />
-        </motion.div>
-      ) : (
-        <motion.div
-          key="route-content"
-          initial={{ opacity: 0.96, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {children}
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <m.div
+      key="route-content"
+      initial={{ opacity: 0.96, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </m.div>
   );
 }

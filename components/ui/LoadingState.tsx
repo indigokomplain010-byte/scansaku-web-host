@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 
 export function LoadingState() {
   return (
@@ -32,17 +30,10 @@ export function LoadingState() {
         <span className="h-2 w-4/6 rounded-full bg-surface" />
         <span className="h-2 w-full rounded-full bg-surface" />
 
-        {/* Garis scanner biru bergerak naik-turun */}
-        <motion.div
-          initial={{ y: -12 }}
-          animate={{ y: 152 }}
-          transition={{
-            duration: 1.0,
-            repeat: Infinity,
-            repeatType: "reverse",
-            ease: "easeInOut",
-          }}
-          className="pointer-events-none absolute inset-x-3 top-0 h-1 rounded-full bg-brand"
+        {/* Garis scanner biru bergerak naik-turun di GPU compositor */}
+        <div
+          style={{ "--scan-travel": "152px" } as CSSProperties}
+          className="animate-scan-vertical pointer-events-none absolute inset-x-3 top-0 h-1 rounded-full bg-brand"
         />
       </div>
     </output>

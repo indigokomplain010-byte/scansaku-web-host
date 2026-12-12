@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup } from "framer-motion";
+import * as m from "framer-motion/m";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -67,7 +68,7 @@ export function SiteHeader({
         <LayoutGroup id="desktop-nav">
           <nav
             aria-label={locale === "id" ? "Navigasi utama" : "Primary navigation"}
-            className="hidden items-center gap-0.5 xl:flex"
+            className="hidden items-center gap-0.5 min-[1180px]:flex"
           >
             {primaryLinks.map((item) => {
               const isActive = pathname === item.href;
@@ -83,7 +84,7 @@ export function SiteHeader({
                   }`}
                 >
                   {isActive ? (
-                    <motion.span
+                    <m.span
                       layoutId="active-nav-pill"
                       transition={{
                         type: "spring",
@@ -107,20 +108,21 @@ export function SiteHeader({
           {downloadItem ? (
             <Link
               href={downloadItem.href}
+              aria-current={pathname === downloadItem.href ? "page" : undefined}
               className="hidden whitespace-nowrap rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-hover active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:inline-flex"
             >
               {downloadItem.label}
             </Link>
           ) : null}
 
-          <motion.button
+          <m.button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={menuToggleLabel}
             whileTap={{ scale: 0.92 }}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground xl:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground min-[1180px]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <svg
               width="20"
@@ -138,20 +140,20 @@ export function SiteHeader({
                 <path d="M4 7h16M4 12h16M4 17h16" />
               )}
             </svg>
-          </motion.button>
+          </m.button>
         </div>
       </div>
 
       <AnimatePresence initial={false}>
         {mobileOpen ? (
-          <motion.nav
+          <m.nav
             id="mobile-navigation"
             aria-label={locale === "id" ? "Menu seluler" : "Mobile navigation"}
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="border-t border-border bg-background px-4 xl:hidden"
+            className="border-t border-border bg-background px-4 min-[1180px]:hidden"
           >
             <ul className="flex flex-col gap-1 py-3">
               {nav.map((item) => {
@@ -177,7 +179,7 @@ export function SiteHeader({
                 );
               })}
             </ul>
-          </motion.nav>
+          </m.nav>
         ) : null}
       </AnimatePresence>
     </header>

@@ -37,5 +37,12 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "graphify-out", "figma-to-html", "docs"]
+  "exclude": [
+    "node_modules",
+    "graphify-out",
+    "figma-to-html",
+    "docs",
+    "spec",
+    ".specify"
+  ]
 }

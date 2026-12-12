@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ScreenshotAsset } from "@/lib/content/types";
@@ -25,13 +26,24 @@ export function ScreenshotGallery({
   const ordered = [...screenshots].sort((a, b) => a.order - b.order);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  const handleClose = useCallback(() => setActiveIndex(null), []);
+  const handleClose = useCallback(() => {
+    setActiveIndex(null);
+    // Kembalikan fokus ke tombol thumbnail pemicu setelah dialog ditutup
+    const trigger = triggerRef.current;
+    if (trigger) {
+      window.requestAnimationFrame(() => trigger.focus());
+    }
+  }, []);
+
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) =>
       prev === null ? null : (prev - 1 + ordered.length) % ordered.length
     );
   }, [ordered.length]);
+
   const handleNext = useCallback(() => {
     setActiveIndex((prev) =>
       prev === null ? null : (prev + 1) % ordered.length
@@ -41,11 +53,35 @@ export function ScreenshotGallery({
   useEffect(() => {
     if (activeIndex === null) return;
     closeButtonRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") handleClose();
-      if (event.key === "ArrowLeft") handlePrev();
-      if (event.key === "ArrowRight") handleNext();
+      if (event.key === "Escape") {
+        handleClose();
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        handlePrev();
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        handleNext();
+        return;
+      }
+      // Jaga fokus keyboard tetap berada di dalam kontrol modal (focus trap)
+      if (event.key === "Tab") {
+        const first = closeButtonRef.current;
+        const last = nextButtonRef.current;
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeIndex, handleClose, handlePrev, handleNext]);
@@ -72,12 +108,12 @@ export function ScreenshotGallery({
     <>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {ordered.map((shot, idx) => (
-          <motion.figure
+          <m.figure
             key={shot.id}
             id={shot.id}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0.96, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{
               type: "spring",
               stiffness: 260,
@@ -88,7 +124,10 @@ export function ScreenshotGallery({
           >
             <button
               type="button"
-              onClick={() => setActiveIndex(idx)}
+              onClick={(event) => {
+                triggerRef.current = event.currentTarget;
+                setActiveIndex(idx);
+              }}
               aria-label={shot.title}
               className="group relative flex cursor-pointer justify-center bg-surface p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
@@ -98,7 +137,8 @@ export function ScreenshotGallery({
                 width={shot.width}
                 height={shot.height}
                 className="h-auto w-full max-w-[220px] rounded-xl border border-border transition-transform duration-200 group-hover:scale-[1.02]"
-                sizes="(max-width: 640px) 80vw, 240px"
+                priority={idx < 3}
+                sizes="220px"
               />
             </button>
             <figcaption className="flex-1 p-5">
@@ -109,7 +149,7 @@ export function ScreenshotGallery({
                 {shot.description}
               </p>
             </figcaption>
-          </motion.figure>
+          </m.figure>
         ))}
       </div>
 
@@ -118,11 +158,12 @@ export function ScreenshotGallery({
           <dialog
             open
             aria-modal="true"
-            aria-label={activeShot.title}
+            aria-labelledby="lightbox-title"
             className="fixed inset-0 z-50 m-0 flex h-full w-full max-w-none items-center justify-center bg-transparent p-3 sm:p-4"
           >
-            <motion.button
+            <m.button
               type="button"
+              tabIndex={-1}
               aria-label={closeLabel}
               onClick={handleClose}
               initial={{ opacity: 0 }}
@@ -131,7 +172,7 @@ export function ScreenshotGallery({
               transition={{ duration: 0.18 }}
               className="fixed inset-0 bg-black/80"
             />
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -139,7 +180,10 @@ export function ScreenshotGallery({
               className="relative z-10 flex max-h-[92vh] w-full max-w-lg flex-col items-center rounded-2xl border border-border bg-surface-elevated p-3.5 sm:p-6"
             >
               <div className="flex w-full items-center justify-between gap-3 pb-2.5">
-                <h3 className="truncate text-sm font-semibold text-foreground sm:text-base">
+                <h3
+                  id="lightbox-title"
+                  className="truncate text-sm font-semibold text-foreground sm:text-base"
+                >
                   {activeShot.title}
                 </h3>
                 <button
@@ -153,7 +197,7 @@ export function ScreenshotGallery({
                 </button>
               </div>
 
-              <motion.div
+              <m.div
                 key={activeShot.id}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
@@ -175,14 +219,14 @@ export function ScreenshotGallery({
                   className="pointer-events-none h-auto max-h-[48vh] w-auto rounded-xl border border-border object-contain sm:max-h-[58vh]"
                   sizes="360px"
                 />
-              </motion.div>
+              </m.div>
 
               <p className="mt-2.5 text-center text-xs leading-relaxed text-muted sm:text-sm">
                 {activeShot.description}
               </p>
 
               <div className="mt-3 flex w-full items-center justify-between gap-2 border-t border-border pt-3">
-                <motion.button
+                <m.button
                   type="button"
                   onClick={handlePrev}
                   aria-label={prevLabel}
@@ -202,11 +246,12 @@ export function ScreenshotGallery({
                   >
                     <path d="m15 18-6-6 6-6" />
                   </svg>
-                </motion.button>
+                </m.button>
                 <span className="whitespace-nowrap text-xs font-medium tabular-nums text-muted">
                   {(activeIndex ?? 0) + 1} / {ordered.length}
                 </span>
-                <motion.button
+                <m.button
+                  ref={nextButtonRef}
                   type="button"
                   onClick={handleNext}
                   aria-label={nextLabel}
@@ -226,9 +271,9 @@ export function ScreenshotGallery({
                   >
                     <path d="m9 18 6-6-6-6" />
                   </svg>
-                </motion.button>
+                </m.button>
               </div>
-            </motion.div>
+            </m.div>
           </dialog>
         ) : null}
       </AnimatePresence>

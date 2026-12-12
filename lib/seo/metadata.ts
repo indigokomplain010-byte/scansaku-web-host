@@ -47,7 +47,7 @@ export function buildPageMetadata(locale: Locale, pageKey: PageKey): Metadata {
   const enUrl = `${siteUrl}/en${segment}`;
 
   return {
-    title: page.title,
+    title: pageKey === "home" ? { absolute: page.title } : page.title,
     description: page.description,
     keywords: KEYWORDS_BY_LOCALE[locale],
     robots: {
@@ -81,18 +81,18 @@ export function buildPageMetadata(locale: Locale, pageKey: PageKey): Metadata {
       url: canonicalUrl,
       images: [
         {
-          url: `${siteUrl}/favicon/web-app-manifest-512x512.png`,
-          width: 512,
-          height: 512,
+          url: `${siteUrl}/images/og-scansaku.png`,
+          width: 1200,
+          height: 630,
           alt: content.profile.name,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: page.title,
       description: page.description,
-      images: [`${siteUrl}/favicon/web-app-manifest-512x512.png`],
+      images: [`${siteUrl}/images/og-scansaku.png`],
     },
   };
 }
@@ -132,18 +132,18 @@ export function buildUseCaseMetadata(locale: Locale, slug: string): Metadata {
       url: canonicalUrl,
       images: [
         {
-          url: `${siteUrl}/favicon/web-app-manifest-512x512.png`,
-          width: 512,
-          height: 512,
+          url: `${siteUrl}/images/og-scansaku.png`,
+          width: 1200,
+          height: 630,
           alt: "ScanSaku",
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: guide.metaTitle,
       description: guide.metaDescription,
-      images: [`${siteUrl}/favicon/web-app-manifest-512x512.png`],
+      images: [`${siteUrl}/images/og-scansaku.png`],
     },
   };
 }

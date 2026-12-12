@@ -50,7 +50,7 @@ export const idContent: SiteContent = {
         "Pemindai dokumen untuk Android. Gratis, tanpa iklan, tanpa akun, dan jalan tanpa internet.",
     },
     features: {
-      title: "Fitur Aplikasi ScanSaku",
+      title: "Fitur Lengkap",
       description:
         "Daftar lengkap fitur memindai, mengedit, membagikan, dan merapikan dokumen di aplikasi Android ScanSaku.",
       heading: "Fitur Lengkap ScanSaku",
@@ -58,49 +58,49 @@ export const idContent: SiteContent = {
         "Pindai kertas atau kartu, rapikan hasil, dan ekspor dokumen secara luring.",
     },
     screenshots: {
-      title: "Galeri Screenshot Asli ScanSaku",
+      title: "Galeri Screenshot Asli",
       description:
         "Tampilan asli aplikasi Android ScanSaku: beranda terang & gelap, kamera deteksi tepi, editor filter, hingga ekspor dokumen.",
       heading: "Screenshot Aplikasi Asli",
       subheading: "Tampilan asli ScanSaku dari proses pindai hingga simpan.",
     },
     about: {
-      title: "Tentang Aplikasi ScanSaku",
+      title: "Tentang Aplikasi",
       description:
         "Tujuan pengembangan, spesifikasi platform Android 10+, teknologi Kotlin & Jetpack Compose, serta lisensi PolyForm Noncommercial 1.0.0.",
       heading: "Tentang ScanSaku",
       subheading: "Pemindai dokumen lokal untuk Android tanpa server dan tanpa iklan.",
     },
     howToUse: {
-      title: "Cara Pakai, FAQ & Pemecahan Masalah ScanSaku",
+      title: "Cara Pakai, FAQ & Pemecahan Masalah",
       description:
         "Panduan mengunduh dan memasang APK ScanSaku, 4 langkah memindai dokumen, serta tanya jawab umum.",
       heading: "Cara Pakai & FAQ",
       subheading: "Panduan pasang APK, cara memindai, dan tanya jawab.",
     },
     updates: {
-      title: "Riwayat Pembaruan ScanSaku",
+      title: "Riwayat Pembaruan",
       description:
         "Catatan rilis resmi, fitur baru, perbaikan bug, dan peningkatan performa aplikasi Android ScanSaku.",
       heading: "Pembaruan Aplikasi",
       subheading: "Catatan rilis resmi dari repositori GitHub ScanSaku.",
     },
     download: {
-      title: "Unduh ScanSaku APK Resmi untuk Android",
+      title: "Unduh APK Resmi untuk Android",
       description:
         "Unduh ScanSaku APK resmi dari GitHub Releases. Syarat minimum Android 10+ 64-bit (arm64), bebas iklan, dan tanpa izin internet.",
       heading: "Unduh ScanSaku untuk Android",
       subheading: "Unduh APK resmi langsung dari GitHub Releases.",
     },
     contact: {
-      title: "Kontak & Bantuan ScanSaku",
+      title: "Kontak & Bantuan",
       description:
         "Hubungi pengelola ScanSaku melalui email resmi, laporkan bug di GitHub Issues, atau lihat FAQ bantuan pengguna.",
       heading: "Kontak & Dukungan",
       subheading: "Laporkan bug atau kirim saran lewat saluran resmi.",
     },
     privacy: {
-      title: "Kebijakan Privasi ScanSaku",
+      title: "Kebijakan Privasi",
       description:
         "ScanSaku tidak meminta izin internet, tanpa akun, tanpa server, dan tanpa pelacak. Dokumen disimpan secara lokal di perangkat Anda.",
       heading: "Kebijakan Privasi",

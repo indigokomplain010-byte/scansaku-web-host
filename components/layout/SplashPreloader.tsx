@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { OFFICIAL_SITE_CONFIG } from "@/lib/content/site-config";
@@ -10,7 +11,7 @@ export function SplashPreloader() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const duration = reducedMotion ? 150 : 900;
+    const duration = reducedMotion ? 80 : 380;
     const hideTimer = window.setTimeout(() => setVisible(false), duration);
 
     return () => {
@@ -21,16 +22,16 @@ export function SplashPreloader() {
   return (
     <AnimatePresence>
       {visible ? (
-        <motion.div
+        <m.div
           aria-hidden="true"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background px-4"
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-background px-4"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+          <m.div
+            initial={{ opacity: 1, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.02 }}
             transition={{ type: "spring", stiffness: 300, damping: 26 }}
             className="flex flex-col items-center gap-4"
@@ -44,18 +45,8 @@ export function SplashPreloader() {
                 className="h-15 w-15 rounded-xl"
                 priority
               />
-              {/* Garis pemindai biru berulang saat preloader aktif */}
-              <motion.span
-                initial={{ y: -8 }}
-                animate={{ y: 76 }}
-                transition={{
-                  duration: 0.9,
-                  repeat: Infinity,
-                  repeatType: "reverse",
-                  ease: "easeInOut",
-                }}
-                className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-brand"
-              />
+              {/* Garis pemindai biru berulang saat preloader aktif (CSS compositor) */}
+              <span className="animate-scan-vertical pointer-events-none absolute inset-x-0 top-0 h-1 bg-brand" />
             </div>
 
             <div className="flex flex-col items-center gap-2">
@@ -63,20 +54,11 @@ export function SplashPreloader() {
                 {OFFICIAL_SITE_CONFIG.appName}
               </span>
               <div className="h-1.5 w-32 overflow-hidden rounded-full bg-surface">
-                <motion.div
-                  initial={{ x: "-100%" }}
-                  animate={{ x: "100%" }}
-                  transition={{
-                    duration: 1.0,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="h-full w-1/2 rounded-full bg-brand"
-                />
+                <div className="animate-scan-progress h-full w-1/2 rounded-full bg-brand" />
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );

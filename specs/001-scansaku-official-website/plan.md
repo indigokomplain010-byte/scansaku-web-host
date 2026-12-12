@@ -21,19 +21,19 @@ Membangun website resmi **ScanSaku** (`scansaku-web`) sebagai pusat informasi pr
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
-| Principle | Compliance Status | How Plan Satisfies Gate |
-|-----------|-------------------|------------------------|
-| **I. Product-Focused** | PASS | Seluruh 9 halaman berfokus penuh pada aplikasi Android ScanSaku. |
-| **II. Accuracy & Content Integrity** | PASS | Sumber tunggal dari `docs/README-ScanSaku.md`; field opsional (`latestVersion`, `apkSizeLabel`, `screenshots`) memiliki fallback jujur tanpa data fiktif. |
-| **III. User-Centric** | PASS | Navigasi jelas ke 9 area inti, CTA Download menonjol, dwibahasa `id`/`en`. |
-| **IV. Responsive-First** | PASS | Layout mobile-first Tailwind CSS v4 dengan pengujian 360px, 768px, 1280px+. |
-| **V. SEO-Friendly** | PASS | Metadata unik per rute & bahasa, `hreflang`, Open Graph, `sitemap.ts`, `robots.ts`, JSON-LD faktual. |
-| **VI. Maintainability** | PASS | Pemisahan `lib/content/`, `lib/seo/`, `lib/validation/`, dan `components/`; file < 500 baris; nol bloat dependensi. |
-| **VII. Security & Performance** | PASS | SSG penuh, tanpa DB/Admin CMS runtime, formulir `mailto:`/GitHub Issues tervalidasi tanpa backend PII, security headers di `next.config.ts`. |
+| Principle                            | Compliance Status | How Plan Satisfies Gate                                                                                                                                   |
+| ------------------------------------ | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **I. Product-Focused**               | PASS              | Seluruh 9 halaman berfokus penuh pada aplikasi Android ScanSaku.                                                                                          |
+| **II. Accuracy & Content Integrity** | PASS              | Sumber tunggal dari `docs/README-ScanSaku.md`; field opsional (`latestVersion`, `apkSizeLabel`, `screenshots`) memiliki fallback jujur tanpa data fiktif. |
+| **III. User-Centric**                | PASS              | Navigasi jelas ke 9 area inti, CTA Download menonjol, dwibahasa `id`/`en`.                                                                                |
+| **IV. Responsive-First**             | PASS              | Layout mobile-first Tailwind CSS v4 dengan pengujian 360px, 768px, 1280px+.                                                                               |
+| **V. SEO-Friendly**                  | PASS              | Metadata unik per rute & bahasa, `hreflang`, Open Graph, `sitemap.ts`, `robots.ts`, JSON-LD faktual.                                                      |
+| **VI. Maintainability**              | PASS              | Pemisahan `lib/content/`, `lib/seo/`, `lib/validation/`, dan `components/`; file < 500 baris; nol bloat dependensi.                                       |
+| **VII. Security & Performance**      | PASS              | SSG penuh, tanpa DB/Admin CMS runtime, formulir `mailto:`/GitHub Issues tervalidasi tanpa backend PII, security headers di `next.config.ts`.              |
 
-*Post-Design Re-check*: Seluruh artefak Phase 1 (`research.md`, `data-model.md`, `contracts/`, `quickstart.md`) mematuhi seluruh prinsip tanpa pengecualian.
+_Post-Design Re-check_: Seluruh artefak Phase 1 (`research.md`, `data-model.md`, `contracts/`, `quickstart.md`) mematuhi seluruh prinsip tanpa pengecualian.
 
 ## Project Structure
 
@@ -108,7 +108,7 @@ lib/
 public/
 ├── favicon/                         # Ikon favicon, apple-touch-icon, & site.webmanifest resmi yang sudah tersedia
 └── images/                          # Salinan logo resmi ScanSaku (dari docs/logo.svg)
-    └── screenshot/                  # 10 screenshot asli aplikasi Android ScanSaku (ss-1.jpg .. ss-10.jpg)
+    └── screenshot/                  # 10 screenshot asli aplikasi Android ScanSaku (ss-1.webp .. ss-10.webp)
 
 tests/
 ├── content-integrity.test.ts        # Tes paritas id/en, URL allowlist, nol data fiktif
@@ -122,17 +122,21 @@ tests/
 ## Detailed Technical Deliverables
 
 ### 1. Architecture Overview
+
 - **Static-First Server Components**: Seluruh halaman di `app/[locale]/` adalah React Server Components yang di-build menjadi HTML statis melalui `generateStaticParams` (`id` dan `en`).
 - **Interactive Islands**: Interaktivitas klien dibatasi hanya pada `LanguageSwitcher`, `SiteHeader` (menu mobile), `ScreenshotGallery` (lightbox), `FaqAccordion`, dan `ContactForm`.
 - **Single Source of Truth**: Seluruh teks, fitur, tautan unduhan, FAQ, dan catatan rilis berada di `lib/content/{id,en}.ts` dan `lib/content/site-config.ts` sehingga pembaruan cukup dilakukan di satu tempat.
 
 ### 2. Page Structure & Routing
+
 Lihat kontrak lengkap pada [routes-and-seo.md](./contracts/routes-and-seo.md).
+
 - `/` → redirect ke `/id`.
 - `/[locale]` (`id` | `en`) → 9 rute halaman inti: Homepage, `/features`, `/screenshots`, `/about`, `/how-to-use`, `/updates`, `/download`, `/contact`, `/privacy`.
 - `/sitemap.xml` & `/robots.txt` → di-generate oleh `app/sitemap.ts` dan `app/robots.ts`.
 
 ### 3. Component Structure & Design System
+
 - **Color Palette**:
   - Primary Brand: `#2563EB` (sesuai badge tombol Unduh APK pada `README-ScanSaku.md`), hover `#1D4ED8`.
   - Android Accent: `#3DDC84` (badge kompatibilitas Android 10+).
@@ -142,6 +146,7 @@ Lihat kontrak lengkap pada [routes-and-seo.md](./contracts/routes-and-seo.md).
 - **Breakpoints**: Mobile-first default (`360px+`), `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`).
 
 ### 4. Database Schema & Admin CMS Evaluation
+
 - **Keputusan**: **Tidak memerlukan database maupun Admin Dashboard CMS**.
 - **Alasan**:
   1. Website hanya melayani 1 aplikasi (`ScanSaku`) dengan data bersifat editorial/statis.
@@ -149,28 +154,33 @@ Lihat kontrak lengkap pada [routes-and-seo.md](./contracts/routes-and-seo.md).
   3. Pengelolaan konten melalui `lib/content/` di Git memberikan audit trail penuh, review mudah, dan sinkronisasi langsung dengan rilis repositori ScanSaku.
 
 ### 5. Technology Decisions
+
 - **Next.js 16.5.1 + React 19.3.1**: Sudah terpasang; mendukung SSG penuh, `next/image`, `next/font`, dan Metadata API bawaan.
 - **Tailwind CSS v4**: Sudah terpasang; zero-runtime CSS dan token tema langsung di `app/globals.css`.
 - **Tanpa Dependensi Tambahan**: Validasi formulir kontak, FAQ accordion, dan lightbox dibangun dengan TypeScript/React standar tanpa menambah library pihak ketiga yang tidak perlu.
 
 ### 6. User Flows
+
 1. **Calon Pengguna (Download Flow)**: Homepage (`/id`) → lihat ringkasan & screenshot → klik CTA Download → Download Page (`/id/download`) → cek syarat Android 10+ arm64 & keamanan → klik tautan resmi `ScanSaku.apk` → ikuti panduan instalasi.
 2. **Pengguna Baru/Aktif (Support & Guide Flow)**: Navigasi ke How To Use (`/id/how-to-use`) → baca panduan 4 langkah & FAQ → jika masih terkendala, buka Contact (`/id/contact`) → pilih email (`mailto:scansaku.official@gmail.com`) atau laporkan bug ke GitHub Issues.
 3. **Pengguna Kritis Privasi (Trust Verification Flow)**: Homepage / Footer → Privacy Policy (`/id/privacy`) & About (`/id/about`) → verifikasi tidak ada izin internet, hanya izin kamera, lisensi PolyForm Noncommercial 1.0.0, dan tautan source code GitHub.
 
 ### 7. SEO Strategy
+
 - Metadata per rute & bahasa via `generateMetadata` (`title`, `description`, `openGraph`, `alternates.canonical`, `alternates.languages`).
 - `app/sitemap.ts` dan `app/robots.ts` bawaan Next.js.
 - JSON-LD `SoftwareApplication` pada Homepage dan Download Page hanya dengan data terverifikasi (tanpa `aggregateRating`).
 - HTML semantik (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`, satu `<h1>` per halaman, `alt` deskriptif pada seluruh gambar).
 
 ### 8. Security Strategy
+
 - **Zero Server-Side PII**: Formulir kontak tidak mengirim/menyimpan data pengguna ke server atau database.
 - **Input Validation & Sanitization**: Penghapusan karakter kontrol (`\r`, `\n` pada header) dan encoding `encodeURIComponent` pada URI `mailto:` serta tautan GitHub Issues.
 - **URL Allowlist**: Memastikan seluruh tautan unduhan & eksternal tervalidasi ke host resmi `github.com/Arxy-Wins/ScanSaku` dan `trakteer.id/zqib81jggendbvumrcyu`.
 - **Security Headers**: Konfigurasi `headers()` di `next.config.ts` (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`).
 
 ### 9. Testing Strategy
+
 - **Unit & Integrity Tests (`Vitest`)**: Menguji paritas konten `id`/`en`, allowlist URL resmi, validasi & sanitasi formulir kontak (kasus positif & negatif), serta aturan zero-fabrication.
 - **Static Quality Gates**: `npx tsc --noEmit`, `npm run lint`, `npm run lint:eslint`, dan `npm run build` (SSG).
 - **Functional, Responsive, Accessibility & SEO Checks**: Verifikasi alur CTA Download <= 2 klik, viewport `360px`/`768px`/`1280px+`, navigasi keyboard & kontras warna, serta validasi `sitemap.xml`, `robots.txt`, dan metadata.

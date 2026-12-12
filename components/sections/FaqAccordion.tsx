@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useState } from "react";
 import type { FaqCategory, FaqItem } from "@/lib/content/types";
 
@@ -37,19 +38,19 @@ export function FaqAccordion({ faqs, categoryLabels }: FaqAccordionProps) {
                   ) : null}
                   {faq.question}
                 </span>
-                <motion.span
+                <m.span
                   aria-hidden="true"
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ duration: 0.18 }}
                   className="inline-block shrink-0 text-lg text-muted"
                 >
                   +
-                </motion.span>
+                </m.span>
               </button>
             </h3>
             <AnimatePresence initial={false}>
               {isOpen ? (
-                <motion.div
+                <m.div
                   id={`faq-panel-${faq.id}`}
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -59,7 +60,7 @@ export function FaqAccordion({ faqs, categoryLabels }: FaqAccordionProps) {
                   <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted">
                     {faq.answer}
                   </div>
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
           </div>

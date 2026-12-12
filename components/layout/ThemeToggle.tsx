@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useSyncExternalStore } from "react";
 import type { Locale } from "@/lib/content/types";
 
@@ -60,7 +60,7 @@ export function ThemeToggle({ locale }: ThemeToggleProps) {
         : "Switch to dark theme";
 
   return (
-    <motion.button
+    <m.button
       type="button"
       onClick={toggleTheme}
       aria-label={label}
@@ -70,7 +70,7 @@ export function ThemeToggle({ locale }: ThemeToggleProps) {
       transition={{ type: "spring", stiffness: 500, damping: 24 }}
       className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-9 sm:w-9"
     >
-      <motion.span
+      <m.span
         key={theme}
         initial={{ rotate: -30, opacity: 0, scale: 0.8 }}
         animate={{ rotate: 0, opacity: 1, scale: 1 }}
@@ -107,7 +107,7 @@ export function ThemeToggle({ locale }: ThemeToggleProps) {
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
         )}
-      </motion.span>
-    </motion.button>
+      </m.span>
+    </m.button>
   );
 }

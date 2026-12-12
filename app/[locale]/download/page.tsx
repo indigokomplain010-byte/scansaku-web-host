@@ -90,7 +90,7 @@ export default async function DownloadPage({
                 href={profile.releasesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-medium text-brand-ink hover:underline"
+                className="inline-flex min-h-[28px] items-center text-xs font-medium text-brand-ink hover:underline"
               >
                 {downloadPage.allReleasesLabel}
               </a>

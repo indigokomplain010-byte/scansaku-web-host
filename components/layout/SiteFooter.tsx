@@ -35,12 +35,12 @@ export function SiteFooter({ content }: SiteFooterProps) {
             <h2 className="text-sm font-semibold text-foreground">
               {footer.linksTitle}
             </h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
               {nav.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    className="text-muted transition-colors hover:text-foreground"
+                    className="inline-flex min-h-[28px] items-center text-muted transition-colors hover:text-foreground"
                   >
                     {item.label}
                   </Link>
@@ -53,13 +53,13 @@ export function SiteFooter({ content }: SiteFooterProps) {
             <h2 className="text-sm font-semibold text-foreground">
               {footer.officialTitle}
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
+            <ul className="mt-3 space-y-1 text-sm text-muted">
               <li>
                 <a
                   href={profile.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-foreground"
+                  className="inline-flex min-h-[28px] items-center hover:text-foreground"
                 >
                   GitHub Repository
                 </a>
@@ -69,7 +69,7 @@ export function SiteFooter({ content }: SiteFooterProps) {
                   href={profile.releasesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-foreground"
+                  className="inline-flex min-h-[28px] items-center hover:text-foreground"
                 >
                   GitHub Releases
                 </a>
@@ -79,7 +79,7 @@ export function SiteFooter({ content }: SiteFooterProps) {
                   href={profile.issuesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-foreground"
+                  className="inline-flex min-h-[28px] items-center hover:text-foreground"
                 >
                   GitHub Issues
                 </a>
@@ -87,13 +87,16 @@ export function SiteFooter({ content }: SiteFooterProps) {
               <li>
                 <a
                   href={`mailto:${profile.supportEmail}`}
-                  className="hover:text-foreground"
+                  className="inline-flex min-h-[28px] items-center hover:text-foreground"
                 >
                   {profile.supportEmail}
                 </a>
               </li>
               <li>
-                <a href="/llms.txt" className="hover:text-foreground">
+                <a
+                  href="/llms.txt"
+                  className="inline-flex min-h-[28px] items-center hover:text-foreground"
+                >
                   llms.txt
                 </a>
               </li>

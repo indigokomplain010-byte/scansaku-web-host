@@ -88,7 +88,10 @@ export default async function UseCasePage({
         <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
-              <Link href={`/${locale}`} className="hover:text-foreground">
+              <Link
+                href={`/${locale}`}
+                className="inline-flex min-h-[28px] items-center hover:text-foreground"
+              >
                 {homeLabel}
               </Link>
             </li>
@@ -96,7 +99,7 @@ export default async function UseCasePage({
             <li>
               <Link
                 href={`/${locale}/features`}
-                className="hover:text-foreground"
+                className="inline-flex min-h-[28px] items-center hover:text-foreground"
               >
                 {featuresLabel}
               </Link>

@@ -97,6 +97,7 @@ export function HeroSection({
                   height={featuredScreenshot.height}
                   className="h-auto w-full rounded-[1.5rem]"
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 768px) 240px, 240px"
                 />
               </div>

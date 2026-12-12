@@ -69,7 +69,7 @@ export default async function ContactPage({
                 <dd className="mt-1">
                   <a
                     href={`mailto:${profile.supportEmail}`}
-                    className="font-semibold text-brand-ink hover:underline"
+                    className="inline-flex min-h-[28px] items-center font-semibold text-brand-ink hover:underline"
                   >
                     {profile.supportEmail}
                   </a>

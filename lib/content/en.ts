@@ -50,7 +50,7 @@ export const enContent: SiteContent = {
         "Document scanner for Android. Free, no ads, no account, and works offline.",
     },
     features: {
-      title: "ScanSaku App Features",
+      title: "App Features",
       description:
         "Complete list of scanning, editing, sharing, and organization features in the ScanSaku Android app.",
       heading: "ScanSaku Features",
@@ -58,14 +58,14 @@ export const enContent: SiteContent = {
         "Scan paper or cards, refine pages, and export documents offline.",
     },
     screenshots: {
-      title: "Official ScanSaku Screenshots",
+      title: "Official Screenshots",
       description:
         "Real screenshots of the ScanSaku Android app: light & dark home screen, edge detection camera, filters, and export options.",
       heading: "Real App Screenshots",
       subheading: "Actual ScanSaku screens from capture to export.",
     },
     about: {
-      title: "About ScanSaku",
+      title: "About",
       description:
         "Purpose, Android 10+ 64-bit compatibility, Kotlin & Jetpack Compose stack, and PolyForm Noncommercial 1.0.0 license.",
       heading: "About ScanSaku",
@@ -79,14 +79,14 @@ export const enContent: SiteContent = {
       subheading: "APK installation, scanning steps, and common answers.",
     },
     updates: {
-      title: "ScanSaku App Updates",
+      title: "App Updates",
       description:
         "Official release history, new features, bug fixes, and performance improvements for ScanSaku.",
       heading: "App Updates",
       subheading: "Official release notes from the ScanSaku GitHub repository.",
     },
     download: {
-      title: "Download Official ScanSaku APK for Android",
+      title: "Download Official APK for Android",
       description:
         "Download the official ScanSaku APK from GitHub Releases. Requires Android 10+ 64-bit (arm64). No ads and no internet permission.",
       heading: "Download ScanSaku for Android",
@@ -100,7 +100,7 @@ export const enContent: SiteContent = {
       subheading: "Report bugs or send suggestions via official channels.",
     },
     privacy: {
-      title: "ScanSaku Privacy Policy",
+      title: "Privacy Policy",
       description:
         "ScanSaku requests no internet permission, requires no account, and uses no trackers. Documents remain stored locally on your device.",
       heading: "Privacy Policy",
