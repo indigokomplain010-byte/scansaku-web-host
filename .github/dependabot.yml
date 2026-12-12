@@ -14,6 +14,10 @@ updates:
     labels:
       - "dependencies"
       - "security"
+    ignore:
+      # Batasi pembaruan rutin hanya patch dan minor agar menghindari breaking change otomatis
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
