@@ -6,7 +6,8 @@ const OFFICIAL_TRAKTEER_PREFIX =
 const OFFICIAL_SUPPORT_EMAIL = "scansaku.official@gmail.com";
 
 export function isOfficialScanSakuUrl(rawUrl: string): boolean {
-  if (rawUrl.startsWith(`mailto:${OFFICIAL_SUPPORT_EMAIL}`)) {
+  const officialMailto = `mailto:${OFFICIAL_SUPPORT_EMAIL}`;
+  if (rawUrl === officialMailto || rawUrl.startsWith(`${officialMailto}?`)) {
     return true;
   }
 

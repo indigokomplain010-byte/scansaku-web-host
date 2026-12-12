@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ScreenshotGallery } from "@/components/sections/ScreenshotGallery";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getContent, isValidLocale } from "@/lib/content";
-import { buildBreadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({
@@ -40,7 +40,7 @@ export default async function ScreenshotsPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <SectionHeader

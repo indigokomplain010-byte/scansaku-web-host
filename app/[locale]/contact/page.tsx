@@ -4,7 +4,11 @@ import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { OfficialCtaButton } from "@/components/ui/OfficialCtaButton";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getContent, isValidLocale } from "@/lib/content";
-import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo/json-ld";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({
@@ -42,11 +46,11 @@ export default async function ContactPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <SectionHeader

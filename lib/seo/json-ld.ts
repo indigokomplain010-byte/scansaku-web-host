@@ -101,6 +101,11 @@ export function buildHowToJsonLd(
   };
 }
 
+// Serialisasi JSON-LD aman agar karakter '<' tidak bisa menutup tag <script>
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replaceAll("<", "\\u003c");
+}
+
 export function guideStepsToHowTo(steps: GuideStep[]) {
   return [...steps]
     .sort((a, b) => a.stepNumber - b.stepNumber)

@@ -5,6 +5,7 @@ import {
   buildFaqJsonLd,
   buildHowToJsonLd,
   buildSoftwareApplicationJsonLd,
+  serializeJsonLd,
 } from "@/lib/seo/json-ld";
 import {
   isOfficialScanSakuUrl,
@@ -61,9 +62,25 @@ describe("ScanSaku content integrity & bilingual parity", () => {
     expect(isOfficialScanSakuUrl("https://evil.example.com/ScanSaku.apk")).toBe(
       false
     );
+    expect(
+      isOfficialScanSakuUrl(
+        "mailto:scansaku.official@gmail.com,attacker@evil.example.com"
+      )
+    ).toBe(false);
+    expect(
+      isOfficialScanSakuUrl(
+        "mailto:scansaku.official@gmail.com?subject=Support"
+      )
+    ).toBe(true);
     expect(isVerifiedScreenshotPath("https://evil.example.com/fake.png")).toBe(
       false
     );
+  });
+
+  it("escapes closing script tag sequences when serializing JSON-LD", () => {
+    const output = serializeJsonLd({ text: "</script><script>alert(1)" });
+    expect(output).not.toContain("<");
+    expect(output).toContain("\\u003c/script>");
   });
 
   it("builds factual JSON-LD schemas without unverified aggregateRating", () => {
