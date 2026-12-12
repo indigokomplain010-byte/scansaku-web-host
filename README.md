@@ -1,61 +1,131 @@
-# ScanSaku Official Website (`scansaku-web`)
+<p align="center">
+  <img src="public/images/scansaku-logo.svg" alt="Logo ScanSaku" width="108" />
+</p>
 
-Website resmi untuk aplikasi Android **ScanSaku** ([Arxy-Wins/ScanSaku](https://github.com/Arxy-Wins/ScanSaku)). Dibangun sebagai situs statis dwibahasa (`/id` sebagai default dari `/`, dan `/en`) tanpa database atau CMS runtime.
+<h1 align="center">ScanSaku Web</h1>
 
-## Tech Stack
+<p align="center">
+  Website resmi untuk aplikasi Android <strong>ScanSaku</strong>. Cepat, statis, dwibahasa (ID/EN), tanpa database, dan tanpa pelacak.
+</p>
 
-- **Framework**: Next.js `16.5.1` (App Router, multiple root layouts, `globalNotFound`)
-- **UI & Styling**: React `19.3.1`, TypeScript `5` (strict), Tailwind CSS `4`, tema terang/gelap mengikuti perangkat + toggle manual
-- **Animasi**: `framer-motion` `15.0.2` via `<LazyMotion>` asinkron (`lib/motion-features.ts`) dan komponen `framer-motion/m`
-- **Linter & Test**: `oxlint` `1.97.0` (`--type-aware`), `@rstest/core` `0.12.6`
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 16.5" />
+  <img src="https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19.3" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Oxlint%20%2B%20Rstest-Rust-DEA584?style=flat-square&logo=rust&logoColor=black" alt="Oxlint dan Rstest berbasis Rust" />
+</p>
 
-## Konfigurasi Lingkungan
+<p align="center">
+  <a href="https://scansaku.vercel.app"><img src="https://img.shields.io/badge/Buka%20Website-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Buka Website ScanSaku" /></a>
+  <a href="https://github.com/Arxy-Wins/ScanSaku"><img src="https://img.shields.io/badge/Repo%20Android-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repositori Android ScanSaku" /></a>
+</p>
 
-Salin file contoh variabel lingkungan sebelum menjalankan proyek di domain produksi:
+---
+
+## Daftar isi
+
+1. [Apa itu scansaku-web?](#apa-itu-scansaku-web)
+2. [Fitur website](#fitur-website)
+3. [Menjalankan secara lokal](#menjalankan-secara-lokal)
+4. [Struktur proyek](#struktur-proyek)
+5. [Memperbarui konten](#memperbarui-konten)
+6. [Keamanan dan otomatisasi](#keamanan-dan-otomatisasi)
+7. [Dukung ScanSaku](#dukung-scansaku)
+8. [Tautan dan kontak](#tautan-dan-kontak)
+
+## Apa itu scansaku-web?
+
+`scansaku-web` adalah pusat informasi resmi untuk aplikasi Android [**ScanSaku**](https://github.com/Arxy-Wins/ScanSaku). Di sini pengguna bisa melihat fitur lengkap, screenshot aplikasi asli, panduan pemasangan APK, catatan rilis, kebijakan privasi, dan tautan unduhan resmi.
+
+Seluruh konten dikelola langsung di dalam repositori sebagai situs *static-first* tanpa database, tanpa login, dan tanpa CMS runtime agar ringan, aman, serta mudah dirawat.
+
+## Fitur website
+
+**Konten & Navigasi**
+- Dwibahasa penuh: Bahasa Indonesia (`/id`, default dari `/`) dan Bahasa Inggris (`/en`)
+- 9 halaman utama (Beranda, Fitur, Screenshot, Cara Pakai & FAQ, Unduh APK, Tentang, Pembaruan, Kontak, Privasi) ditambah 3 halaman panduan penggunaan (`use-cases/[slug]`) per bahasa
+- Galeri 10 screenshot asli aplikasi Android lengkap dengan pratinjau lightbox dan navigasi keyboard/geser
+
+**Tampilan & Performa**
+- Tema terang dan gelap yang otomatis mengikuti pengaturan perangkat, plus tombol ganti tema manual
+- Animasi halus via `framer-motion` dengan `<LazyMotion>` asinkron (`framer-motion/m`) dan CSS compositor keyframes untuk preloader/indikator scanner
+- Gambar otomatis dioptimalkan ke AVIF/WebP dengan cache header jangka panjang untuk aset statis di `public/`
+
+**SEO & AI Discovery**
+- Canonical URL, `hreflang` (`id`, `en`, `x-default`), `sitemap.xml`, `robots.txt` sesuai RFC 9309, dan Open Graph image
+- Structured data JSON-LD faktual (`SoftwareApplication`, `WebSite`, `BreadcrumbList`, `FAQPage`, `HowTo`) tanpa rating atau angka fiktif
+- Referensi ramah mesin dan AI di `/llms.txt` dan `/llms-full.txt`
+- Integrasi **IndexNow** untuk memberi tahu Bing dan mesin pencari pendukung saat URL diperbarui
+
+## Menjalankan secara lokal
+
+Perlu Node.js 22+ dan [`pnpm`](https://pnpm.io/).
 
 ```bash
-cp .env.example .env
+pnpm install
+cp .env.example .env     # sesuaikan NEXT_PUBLIC_SITE_URL jika memakai domain sendiri
+pnpm dev                 # jalankan dev server di http://localhost:3000
 ```
 
-Variabel di `.env.example`:
-- `NEXT_PUBLIC_SITE_URL`: URL dasar situs (misalnya `https://scansaku.vercel.app`) untuk canonical URL, `hreflang`, `sitemap.xml`, `robots.txt`, JSON-LD, `llms.txt`, dan `llms-full.txt`.
-
-## Menjalankan Proyek
+Perintah lainnya:
 
 ```bash
-pnpm install             # Pasang dependensi proyek
-pnpm dev                 # Jalankan server pengembangan di http://localhost:3000
-pnpm build               # Jalankan oxlint --type-aware lalu build produksi
-pnpm start               # Jalankan hasil build produksi
-pnpm lint                # Jalankan oxlint --type-aware
-pnpm exec tsc --noEmit   # Pemeriksaan tipe TypeScript
-pnpm test                # Jalankan unit & content integrity tests (Rstest)
+pnpm build               # jalankan oxlint --type-aware lalu build produksi
+pnpm start               # jalankan hasil build produksi
+pnpm lint                # cek kode dengan oxlint --type-aware
+pnpm exec tsc --noEmit   # cek tipe TypeScript
+pnpm test                # jalankan unit & content integrity tests (Rstest)
+pnpm indexnow            # kirim daftar URL dari sitemap.xml ke api.indexnow.org
 ```
 
-## Struktur Proyek
+> Catatan: jalankan `pnpm indexnow` hanya setelah deployment produksi aktif agar file verifikasi IndexNow di `public/` bisa diakses publik.
 
-- `app/(root)/`: Redirect permanen dari `/` ke `/id`.
-- `app/global-not-found.tsx`: Halaman 404 global (`noindex, nofollow`).
-- `app/[locale]/`: Layout dan halaman dwibahasa (`/id` dan `/en`) untuk Beranda, `features`, `screenshots`, `how-to-use`, `download`, `about`, `updates`, `contact`, `privacy`, dan `use-cases/[slug]`, serta preloader awal (`SplashPreloader`) dan indikator transisi rute (`template.tsx` + `LoadingState`).
-- `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts`, `app/llms-full.txt/route.ts`, `app/[locale]/opengraph-image.tsx`: Endpoint SEO, peta situs XML, Open Graph, dan referensi terstruktur untuk mesin pencari serta AI.
-- `components/`: Komponen layout (`SiteHeader`, `SiteFooter`, `ThemeToggle`, `LanguageSwitcher`, `SplashPreloader`), section halaman (`HeroSection`, `ScreenshotGallery`, `FaqAccordion`, `ContactForm`, `FeatureHighlightGrid`, `GuideStepsList`, `ReleaseTimeline`), provider (`MotionProvider`), dan UI bersama.
-- `lib/content/`: Sumber konten statis (`site-config.ts`, `id.ts`, `en.ts`, `screenshots-id.ts`, `screenshots-en.ts`, `use-cases.ts`, `types.ts`, `index.ts`).
-- `lib/seo/`: Helper metadata, URL situs, dan skema JSON-LD (`serializeJsonLd` dengan escaping `<`).
-- `lib/validation/`: Sanitasi form kontak (`contact.ts`) dan allowlist URL/screenshot resmi (`urls.ts`).
-- `public/images/screenshot/`: 10 screenshot asli aplikasi Android (`ss-1.webp` hingga `ss-10.webp`).
-- `tests/`: Pengujian validasi kontak (`contact-validation.test.ts`) dan integritas konten serta paritas dwibahasa (`content-integrity.test.ts`).
+## Struktur proyek
 
-## Pembaruan Konten Terstruktur (Tanpa Admin CMS Runtime)
+- `app/(root)/`: redirect permanen dari `/` ke `/id`.
+- `app/global-not-found.tsx`: halaman 404 global (`noindex, nofollow`).
+- `app/[locale]/`: layout dan seluruh halaman dwibahasa (`/id` dan `/en`), preloader awal, dan transisi rute.
+- `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/`, `app/llms-full.txt/`: endpoint SEO dan referensi mesin.
+- `components/`: komponen layout, section halaman, provider motion, dan UI bersama.
+- `lib/content/`: seluruh sumber konten statis (`site-config.ts`, `id.ts`, `en.ts`, `screenshots-id.ts`, `screenshots-en.ts`, `use-cases.ts`).
+- `lib/seo/`: helper metadata, URL situs, dan serialisasi JSON-LD (`serializeJsonLd`).
+- `lib/validation/`: sanitasi formulir kontak (`mailto:` / GitHub Issues) dan allowlist URL/screenshot resmi.
+- `public/images/screenshot/`: 10 screenshot asli aplikasi (`ss-1.webp` hingga `ss-10.webp`).
+- `scripts/submit-indexnow.mjs`: pengirim URL sitemap ke IndexNow.
+- `tests/`: pengujian validasi kontak dan integritas konten dwibahasa.
 
-Seluruh konten dikelola langsung di dalam repositori agar mudah diaudit melalui Git:
+## Memperbarui konten
 
-1. **Konstanta & Tautan Resmi**: Perbarui `lib/content/site-config.ts` (versi rilis, tautan GitHub Releases, email dukungan, info teknis terverifikasi).
-2. **Konten Dwibahasa**: Perbarui `lib/content/id.ts`, `lib/content/en.ts`, serta `lib/content/use-cases.ts` secara bersamaan agar paritas Bahasa Indonesia dan Bahasa Inggris tetap terjaga.
-3. **Screenshot Asli**: Simpan screenshot aplikasi asli berformat WebP di `public/images/screenshot/` lalu daftarkan pada `lib/content/screenshots-id.ts` dan `lib/content/screenshots-en.ts`.
-4. **Catatan Rilis**: Tambahkan entri rilis resmi pada array `releases` di `id.ts` dan `en.ts` dengan format tanggal `YYYY-MM-DD` dan tautan di bawah `https://github.com/Arxy-Wins/ScanSaku/releases`.
-5. **Validasi Otomatis**: Jalankan `pnpm lint`, `pnpm exec tsc --noEmit`, dan `pnpm test` setelah mengubah konten untuk memastikan paritas dwibahasa, keamanan serialisasi JSON-LD, dan allowlist URL tetap valid.
+1. **Info aplikasi & tautan resmi:** ubah `lib/content/site-config.ts`.
+2. **Teks & fitur:** ubah `lib/content/id.ts`, `lib/content/en.ts`, dan `lib/content/use-cases.ts` secara bersamaan agar paritas kedua bahasa tetap terjaga.
+3. **Screenshot asli:** tambahkan file WebP di `public/images/screenshot/`, lalu daftarkan di `lib/content/screenshots-id.ts` dan `lib/content/screenshots-en.ts`.
+4. **Catatan rilis:** tambahkan entri baru pada array `releases` di `id.ts` dan `en.ts` dengan format tanggal `YYYY-MM-DD`.
+5. **Cek sebelum commit:** jalankan `pnpm lint`, `pnpm exec tsc --noEmit`, dan `pnpm test`.
 
-## Catatan Keamanan & Performa
+## Keamanan dan otomatisasi
 
-- `next.config.ts` mengaktifkan format gambar `image/avif` dan `image/webp` dengan `minimumCacheTTL: 2678400`, cache header untuk aset `/images/*` serta `/favicon/*`, serta header keamanan (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, dan `Content-Security-Policy-Report-Only`).
-- Tidak ada API mutasi server atau penyimpanan data pengguna di situs; formulir kontak menyiapkan draf `mailto:` atau tautan GitHub Issues yang disanitasi di sisi klien.
+- **Header keamanan (`next.config.ts`):** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, dan `Content-Security-Policy-Report-Only`.
+- **Perlindungan kode:** tidak ada API mutasi server atau database; formulir kontak hanya membentuk tautan `mailto:` atau GitHub Issues yang telah disanitasi di sisi klien; JSON-LD di-escape dengan `serializeJsonLd`; seluruh tautan `target="_blank"` memakai `rel="noopener noreferrer"`.
+- **GitHub Actions ([`security-audit.yml`](.github/workflows/security-audit.yml)):** menjalankan `pnpm audit --audit-level=moderate` pada push/PR ke `main` dan terjadwal mingguan setiap Senin pukul 01:00 UTC.
+- **Dependabot ([`dependabot.yml`](.github/dependabot.yml)):** memantau pembaruan `npm` (dibatasi *patch* & *minor* untuk update rutin) serta `github-actions` setiap Senin pukul 09:00 `Asia/Makassar`.
+
+## Dukung ScanSaku
+
+ScanSaku gratis, dan semua fiturnya bisa dipakai tanpa bayar apa pun.
+
+Kalau aplikasi ini membantumu dan kebetulan lagi ada rezeki lebih, boleh banget traktir lewat Trakteer. Berapa saja, seikhlasnya. Tidak juga tidak apa-apa kok, sudah dipakai saja sudah senang. 😄
+
+<p align="center">
+  <a href="https://trakteer.id/zqib81jggendbvumrcyu/tip?open=true"><img src="https://img.shields.io/badge/Traktir%20saya-di%20Trakteer-be1e2d?style=for-the-badge" alt="Traktir saya di Trakteer" /></a>
+</p>
+
+Cara lain yang sama berharganya: kasih bintang ⭐ di [repositori GitHub](https://github.com/Arxy-Wins/ScanSaku), ceritakan ke teman, atau laporkan bug yang kamu temukan.
+
+## Tautan dan kontak
+
+- **Website resmi:** [scansaku.vercel.app](https://scansaku.vercel.app)
+- **Aplikasi Android (kode & rilis):** [github.com/Arxy-Wins/ScanSaku](https://github.com/Arxy-Wins/ScanSaku)
+- **Laporan bug & saran:** [GitHub Issues](https://github.com/Arxy-Wins/ScanSaku/issues) atau email ke **scansaku.official@gmail.com**
+
+Copyright © 2026 ScanSaku
