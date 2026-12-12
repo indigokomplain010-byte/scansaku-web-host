@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FeatureHighlightGrid } from "@/components/sections/FeatureHighlightGrid";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { ScanWorkflowTabs } from "@/components/sections/ScanWorkflowTabs";
 import { OfficialCtaButton } from "@/components/ui/OfficialCtaButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -106,23 +107,34 @@ export default async function HomePage({
       </Reveal>
 
       <Reveal>
-        <section className="border-y border-border bg-surface py-12">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-5">
-                <h2 className="text-2xl font-bold tracking-tight text-foreground">
-                  {content.home.privacyBannerTitle}
-                </h2>
-                <div className="mt-4">
-                  <OfficialCtaButton
-                    href={`/${locale}/privacy`}
-                    variant="secondary"
-                  >
-                    {content.nav.find((item) => item.key === "privacy")?.label}
-                  </OfficialCtaButton>
-                </div>
+        <ScanWorkflowTabs
+          locale={locale}
+          title={content.home.workflowTitle}
+          subtitle={content.home.workflowSubtitle}
+          viewScreenshotLabel={content.home.workflowViewScreenshotLabel}
+          stages={content.home.workflowStages}
+          screenshots={content.screenshots}
+        />
+      </Reveal>
+
+      <section className="overflow-x-clip border-y border-border bg-surface py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <Reveal variant="fadeLeft" className="lg:col-span-5">
+              <h2 className="text-2xl font-bold tracking-tight text-foreground">
+                {content.home.privacyBannerTitle}
+              </h2>
+              <div className="mt-4">
+                <OfficialCtaButton
+                  href={`/${locale}/privacy`}
+                  variant="secondary"
+                >
+                  {content.nav.find((item) => item.key === "privacy")?.label}
+                </OfficialCtaButton>
               </div>
-              <ul className="space-y-3 lg:col-span-7">
+            </Reveal>
+            <Reveal variant="fadeRight" delay={0.12} className="lg:col-span-7">
+              <ul className="space-y-3">
                 {content.home.privacyBannerPoints.map((point) => (
                   <li
                     key={point}
@@ -132,10 +144,10 @@ export default async function HomePage({
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           </div>
-        </section>
-      </Reveal>
+        </div>
+      </section>
 
       {previewScreenshots.length > 0 ? (
         <Reveal>
@@ -151,22 +163,28 @@ export default async function HomePage({
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {previewScreenshots.map((shot) => (
-                <Link
+              {previewScreenshots.map((shot, idx) => (
+                <Reveal
                   key={shot.id}
-                  href={`/${locale}/screenshots#${shot.id}`}
-                  aria-label={shot.title}
-                  className="group overflow-hidden rounded-2xl border border-border bg-surface p-2 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  variant="scaleIn"
+                  delay={idx * 0.1}
+                  className="flex"
                 >
-                  <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={shot.width}
-                    height={shot.height}
-                    className="h-auto w-full rounded-xl transition-transform duration-200 group-hover:scale-[1.02]"
-                    sizes="(max-width: 640px) 45vw, 240px"
-                  />
-                </Link>
+                  <Link
+                    href={`/${locale}/screenshots#${shot.id}`}
+                    aria-label={shot.title}
+                    className="group w-full overflow-hidden rounded-2xl border border-border bg-surface p-2 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      className="h-auto w-full rounded-xl transition-transform duration-200 group-hover:scale-[1.02]"
+                      sizes="(max-width: 640px) 45vw, 240px"
+                    />
+                  </Link>
+                </Reveal>
               ))}
             </div>
           </section>
@@ -180,19 +198,20 @@ export default async function HomePage({
               {locale === "id" ? "Panduan Populer" : "Popular Guides"}
             </h2>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {useCases.map((uc) => (
-                <Link
-                  key={uc.slug}
-                  href={`/${locale}/use-cases/${uc.slug}`}
-                  className="rounded-xl border border-border bg-surface-elevated p-5 transition-colors hover:border-brand/40"
-                >
-                  <h3 className="text-base font-semibold text-foreground">
-                    {uc.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {uc.summary}
-                  </p>
-                </Link>
+              {useCases.map((uc, idx) => (
+                <Reveal key={uc.slug} delay={idx * 0.1} className="flex">
+                  <Link
+                    href={`/${locale}/use-cases/${uc.slug}`}
+                    className="w-full rounded-xl border border-border bg-surface-elevated p-5 transition-colors hover:border-brand/40"
+                  >
+                    <h3 className="text-base font-semibold text-foreground">
+                      {uc.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {uc.summary}
+                    </p>
+                  </Link>
+                </Reveal>
               ))}
             </div>
           </div>

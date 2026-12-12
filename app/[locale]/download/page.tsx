@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { GuideStepsList } from "@/components/sections/GuideStepsList";
-import { Badge } from "@/components/ui/Badge";
+import { ApkQrCode } from "@/components/ui/ApkQrCode";
+import { Badge } from "@/components/ui/badge";
 import { OfficialCtaButton } from "@/components/ui/OfficialCtaButton";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getContent, isValidLocale } from "@/lib/content";
@@ -96,6 +97,14 @@ export default async function DownloadPage({
                 {downloadPage.allReleasesLabel}
               </a>
             </div>
+          </div>
+
+          <div className="mt-6">
+            <ApkQrCode
+              url={profile.latestApkUrl}
+              title={downloadPage.qrTitle}
+              description={downloadPage.qrDescription}
+            />
           </div>
 
           <dl className="mt-8 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">

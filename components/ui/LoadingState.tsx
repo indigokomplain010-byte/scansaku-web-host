@@ -5,7 +5,7 @@ export function LoadingState() {
     <output
       aria-live="polite"
       aria-label="Loading"
-      className="flex min-h-[60vh] w-full flex-col items-center justify-center px-4 py-16"
+      className="flex min-h-[calc(100dvh-4.5rem)] w-full flex-col items-center justify-center px-4 py-16"
     >
       <div className="relative flex h-44 w-36 flex-col justify-center gap-3 overflow-hidden rounded-2xl border border-border bg-surface-elevated p-5">
         {/* Sudut vektor geometris khas deteksi tepi ScanSaku */}

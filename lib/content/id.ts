@@ -121,6 +121,64 @@ export const idContent: SiteContent = {
     ],
     screenshotsPreviewTitle: "Tampilan Asli Aplikasi",
     screenshotsPreviewCta: "Lihat Semua 10 Screenshot",
+    workflowTitle: "Alur Kerja ScanSaku",
+    workflowSubtitle:
+      "Empat tahap ringkas dari kamera hingga dokumen PDF atau JPEG siap kirim.",
+    workflowViewScreenshotLabel: "Buka di galeri screenshot",
+    workflowStages: [
+      {
+        id: "capture",
+        stepNumber: 1,
+        tabLabel: "Kamera & Mode",
+        title: "Ambil Dokumen dengan Mode Terarah",
+        description:
+          "Pilih mode sesuai kebutuhan, mulai dari Dokumen, KTP/Kartu, Buku, hingga Scan Banyak Halaman langsung dari kamera.",
+        highlights: [
+          "Tersedia mode Dokumen, KTP, Buku, dan Batch",
+          "Dapat mengambil ulang atau impor dari galeri",
+        ],
+        screenshotId: "ss-3",
+      },
+      {
+        id: "edge-detect",
+        stepNumber: 2,
+        tabLabel: "Deteksi Tepi",
+        title: "Deteksi Tepi & Koreksi Perspektif Otomatis",
+        description:
+          "ScanSaku mendeteksi empat sudut dokumen secara otomatis agar hasil pindaian lurus dan rapi tanpa bagian latar meja.",
+        highlights: [
+          "Penyesuaian 4 titik sudut secara presisi",
+          "Koreksi perspektif otomatis di perangkat",
+        ],
+        screenshotId: "ss-4",
+      },
+      {
+        id: "filter",
+        stepNumber: 3,
+        tabLabel: "Filter Dokumen",
+        title: "Tingkatkan Keterbacaan Teks",
+        description:
+          "Pilih prasetel filter seperti Magic Color, Grayscale, atau Hitam-Putih agar tulisan tampak kontras dan mudah dibaca.",
+        highlights: [
+          "Pratinjau langsung sebelum disimpan",
+          "Atur kecerahan, kontras, dan rotasi halaman",
+        ],
+        screenshotId: "ss-6",
+      },
+      {
+        id: "export",
+        stepNumber: 4,
+        tabLabel: "Ekspor PDF/JPEG",
+        title: "Simpan & Bagikan Sesuai Ukuran",
+        description:
+          "Ekspor satu atau banyak halaman menjadi PDF atau JPEG dengan estimasi ukuran file, kompresi, dan opsi watermark.",
+        highlights: [
+          "Kontrol kualitas dan estimasi ukuran file",
+          "Siap dibagikan atau disimpan lokal ke folder",
+        ],
+        screenshotId: "ss-8",
+      },
+    ],
   },
   featuresPage: {
     viewScreenshotLabel: "Lihat screenshot terkait",
@@ -182,6 +240,9 @@ export const idContent: SiteContent = {
       "Distribusi resmi saat ini melalui GitHub Releases APK (belum di Google Play Store).",
     ],
     installTitle: "Langkah Instalasi",
+    qrTitle: "Scan dari HP Android",
+    qrDescription:
+      "Arahkan kamera HP Anda ke QR code ini untuk langsung membuka tautan unduhan APK resmi.",
   },
   contactPage: {
     channelsTitle: "Saluran Resmi",

@@ -60,7 +60,7 @@ export default async function ContactPage({
       />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-5">
+        <div className="min-w-0 space-y-6 lg:col-span-5">
           <section className="rounded-2xl border border-border bg-surface-elevated p-6">
             <h2 className="text-lg font-bold text-foreground">
               {contactPage.channelsTitle}
@@ -121,7 +121,7 @@ export default async function ContactPage({
           ) : null}
         </div>
 
-        <section className="rounded-2xl border border-border bg-surface-elevated p-4 sm:p-8 lg:col-span-7">
+        <section className="min-w-0 rounded-2xl border border-border bg-surface-elevated p-4 sm:p-8 lg:col-span-7">
           <h2 className="text-lg font-bold text-foreground">
             {contactPage.formTitle}
           </h2>

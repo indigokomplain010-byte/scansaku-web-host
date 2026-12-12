@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal } from "@/components/ui/Reveal";
 import type { FeatureCategory, Locale } from "@/lib/content/types";
 
 interface FeatureHighlightGridProps {
@@ -50,26 +51,28 @@ export function FeatureHighlightGrid({
         ) : null}
 
         <div className="grid gap-8 border-t border-border pt-8 md:grid-cols-3">
-          {supporting.map((category) => (
-            <article key={category.id}>
-              <h3 className="text-lg font-semibold text-foreground">
-                {category.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                {category.summary}
-              </p>
-              <ul className="mt-4 space-y-2 text-sm text-foreground">
-                {category.items.map((item) => (
-                  <li key={item.id} className="flex items-start gap-2">
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
-                      aria-hidden="true"
-                    />
-                    <span>{item.title}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+          {supporting.map((category, idx) => (
+            <Reveal key={category.id} delay={idx * 0.1}>
+              <article>
+                <h3 className="text-lg font-semibold text-foreground">
+                  {category.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  {category.summary}
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-foreground">
+                  {category.items.map((item) => (
+                    <li key={item.id} className="flex items-start gap-2">
+                      <span
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                        aria-hidden="true"
+                      />
+                      <span>{item.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -78,12 +81,12 @@ export function FeatureHighlightGrid({
 
   return (
     <div className="divide-y divide-border border-t border-border">
-      {categories.map((category) => (
-        <section
-          key={category.id}
-          aria-labelledby={`cat-${category.id}`}
-          className="py-10"
-        >
+      {categories.map((category, idx) => (
+        <Reveal key={category.id} delay={Math.min(idx * 0.08, 0.24)}>
+          <section
+            aria-labelledby={`cat-${category.id}`}
+            className="py-10"
+          >
           <div className="max-w-2xl">
             <h2
               id={`cat-${category.id}`}
@@ -120,6 +123,7 @@ export function FeatureHighlightGrid({
             ))}
           </div>
         </section>
+        </Reveal>
       ))}
     </div>
   );

@@ -11,7 +11,7 @@ export function SplashPreloader() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const duration = reducedMotion ? 80 : 380;
+    const duration = reducedMotion ? 80 : 400;
     const hideTimer = window.setTimeout(() => setVisible(false), duration);
 
     return () => {

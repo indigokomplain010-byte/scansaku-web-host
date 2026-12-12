@@ -99,4 +99,24 @@ describe("ScanSaku content integrity & bilingual parity", () => {
     );
     expect(howToJsonLd.step.length).toBe(4);
   });
+
+  it("maintains bilingual parity and valid screenshots for home workflowStages", () => {
+    expect(id.home.workflowStages.length).toBe(4);
+    expect(en.home.workflowStages.length).toBe(4);
+
+    const idShotIds = new Set(id.screenshots.map((s) => s.id));
+    const enShotIds = new Set(en.screenshots.map((s) => s.id));
+
+    for (let i = 0; i < id.home.workflowStages.length; i += 1) {
+      const stageId = id.home.workflowStages[i];
+      const stageEn = en.home.workflowStages[i];
+      expect(stageId.id).toBe(stageEn.id);
+      expect(stageId.stepNumber).toBe(stageEn.stepNumber);
+      expect(stageId.screenshotId).toBe(stageEn.screenshotId);
+      expect(idShotIds.has(stageId.screenshotId)).toBe(true);
+      expect(enShotIds.has(stageEn.screenshotId)).toBe(true);
+      expect(stageId.description).not.toContain("—");
+      expect(stageEn.description).not.toContain("—");
+    }
+  });
 });

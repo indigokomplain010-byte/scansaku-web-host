@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getContent, isValidLocale } from "@/lib/content";
 import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
@@ -57,23 +58,25 @@ export default async function PrivacyPage({
       </div>
 
       <div className="mt-8 divide-y divide-border border-t border-border">
-        {content.privacySections.map((section) => (
-          <section key={section.id} className="py-7">
-            <h2 className="text-lg font-bold text-foreground">
-              {section.title}
-            </h2>
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
-              {section.points.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+        {content.privacySections.map((section, idx) => (
+          <Reveal key={section.id} delay={Math.min(idx * 0.08, 0.24)}>
+            <section className="py-7">
+              <h2 className="text-lg font-bold text-foreground">
+                {section.title}
+              </h2>
+              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
+                {section.points.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5">
+                    <span
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                      aria-hidden="true"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
         ))}
       </div>
     </div>

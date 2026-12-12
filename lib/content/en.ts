@@ -121,6 +121,64 @@ export const enContent: SiteContent = {
     ],
     screenshotsPreviewTitle: "Real App Interface",
     screenshotsPreviewCta: "View All 10 Screenshots",
+    workflowTitle: "How ScanSaku Works",
+    workflowSubtitle:
+      "Four focused stages from camera capture to a ready-to-share PDF or JPEG.",
+    workflowViewScreenshotLabel: "View in screenshot gallery",
+    workflowStages: [
+      {
+        id: "capture",
+        stepNumber: 1,
+        tabLabel: "Camera & Modes",
+        title: "Capture with Purpose-Built Modes",
+        description:
+          "Pick the right capture mode for Documents, ID Cards, Books, or Multi-Page Batch scanning right inside the camera.",
+        highlights: [
+          "Supports Document, ID Card, Book, and Batch modes",
+          "Retake frames or import existing images from gallery",
+        ],
+        screenshotId: "ss-3",
+      },
+      {
+        id: "edge-detect",
+        stepNumber: 2,
+        tabLabel: "Edge Detection",
+        title: "Automatic Edge & Perspective Correction",
+        description:
+          "ScanSaku detects document corners automatically so angled shots straighten cleanly without desk clutter.",
+        highlights: [
+          "Fine-tune all four corner points manually",
+          "On-device perspective flattening with no internet",
+        ],
+        screenshotId: "ss-4",
+      },
+      {
+        id: "filter",
+        stepNumber: 3,
+        tabLabel: "Filters",
+        title: "Sharpen Readability in One Tap",
+        description:
+          "Apply document presets such as Magic Color, Grayscale, or Black & White so text stays crisp and legible.",
+        highlights: [
+          "Live preview before saving changes",
+          "Adjust brightness, contrast, and page rotation",
+        ],
+        screenshotId: "ss-6",
+      },
+      {
+        id: "export",
+        stepNumber: 4,
+        tabLabel: "Export PDF/JPEG",
+        title: "Export & Share at the Right Size",
+        description:
+          "Export single or multi-page scans as PDF or JPEG with file size estimates, compression controls, and optional watermark.",
+        highlights: [
+          "Quality presets with estimated file size",
+          "Save locally in folders or share directly",
+        ],
+        screenshotId: "ss-8",
+      },
+    ],
   },
   featuresPage: {
     viewScreenshotLabel: "View related screenshot",
@@ -182,6 +240,9 @@ export const enContent: SiteContent = {
       "Officially distributed via GitHub Releases APK (not yet on Google Play Store).",
     ],
     installTitle: "Installation Steps",
+    qrTitle: "Scan on Android Phone",
+    qrDescription:
+      "Point your phone camera at this QR code to open the official APK download link directly.",
   },
   contactPage: {
     channelsTitle: "Official Channels",

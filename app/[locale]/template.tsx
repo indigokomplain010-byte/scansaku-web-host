@@ -3,6 +3,7 @@
 import { useReducedMotion } from "framer-motion";
 import * as m from "framer-motion/m";
 import { useEffect, useState, type ReactNode } from "react";
+import { useRouteLoading } from "@/components/providers/RouteLoadingProvider";
 import { LoadingState } from "@/components/ui/LoadingState";
 
 // Penanda sesi klien agar loading pindah halaman tidak muncul saat load awal (sudah ditangani SplashPreloader)
@@ -10,6 +11,7 @@ let hasNavigatedOnce = false;
 
 export default function LocaleTemplate({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(() => hasNavigatedOnce);
+  const { setIsRouteLoading } = useRouteLoading();
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -23,13 +25,18 @@ export default function LocaleTemplate({ children }: { children: ReactNode }) {
       return;
     }
 
-    const duration = reducedMotion ? 100 : 350;
+    setIsRouteLoading(true);
+    const duration = reducedMotion ? 100 : 400;
     const timer = window.setTimeout(() => {
       setIsLoading(false);
+      setIsRouteLoading(false);
     }, duration);
 
-    return () => window.clearTimeout(timer);
-  }, [reducedMotion]);
+    return () => {
+      window.clearTimeout(timer);
+      setIsRouteLoading(false);
+    };
+  }, [reducedMotion, setIsRouteLoading]);
 
   if (isLoading) {
     return (
