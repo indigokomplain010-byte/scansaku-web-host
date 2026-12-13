@@ -42,6 +42,9 @@ importers:
       shadcn:
         specifier: ^4.24.1
         version: 4.24.1
+      tslib:
+        specifier: ^2.9.1
+        version: 2.9.1
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
