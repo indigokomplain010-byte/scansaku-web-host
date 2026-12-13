@@ -107,7 +107,7 @@ export function ScreenshotGallery({
                 alt={shot.alt}
                 width={shot.width}
                 height={shot.height}
-                className="h-auto w-full max-w-[220px] rounded-xl border border-border transition-transform duration-200 group-hover:scale-[1.02]"
+                className="h-auto w-full max-w-55 rounded-xl border border-border transition-transform duration-200 group-hover:scale-[1.02]"
                 priority={idx < 3}
                 sizes="220px"
               />
@@ -171,7 +171,7 @@ export function ScreenshotGallery({
                 alt={activeShot.alt}
                 width={activeShot.width}
                 height={activeShot.height}
-                className="pointer-events-none h-auto max-h-[48vh] w-auto rounded-xl border border-border object-contain sm:max-h-[58vh]"
+                className="pointer-events-none size-auto max-h-[48vh] rounded-xl border border-border object-contain sm:max-h-[58vh]"
                 sizes="360px"
               />
             </m.div>
@@ -187,11 +187,11 @@ export function ScreenshotGallery({
                 size="icon-lg"
                 onClick={handlePrev}
                 aria-label={prevLabel}
-                className="min-h-[40px] min-w-[44px]"
+                className="min-h-10 min-w-11"
               >
                 <ChevronLeftIcon />
               </Button>
-              <span className="whitespace-nowrap text-xs font-medium tabular-nums text-muted">
+              <span className="text-xs font-medium whitespace-nowrap text-muted tabular-nums">
                 {(activeIndex ?? 0) + 1} / {ordered.length}
               </span>
               <Button
@@ -200,7 +200,7 @@ export function ScreenshotGallery({
                 size="icon-lg"
                 onClick={handleNext}
                 aria-label={nextLabel}
-                className="min-h-[40px] min-w-[44px]"
+                className="min-h-10 min-w-11"
               >
                 <ChevronRightIcon />
               </Button>

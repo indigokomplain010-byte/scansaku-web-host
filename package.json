@@ -8,9 +8,11 @@
     "dev-local": "next dev -H localhost",
     "dev-https-local": "next dev --experimental-https -H localhost",
     "dev-no-refresh": "next dev --no-server-fast-refresh",
-    "build": "oxlint --type-aware && next build",
+    "build": "pnpm lint && next build",
     "start": "next start",
-    "lint": "oxlint --type-aware",
+    "lint": "pnpm lint:oxlint && pnpm lint:tailwind",
+    "lint:oxlint": "oxlint --type-aware",
+    "lint:tailwind": "tailwind-lint \"app/**/*.{ts,tsx}\" \"components/**/*.{ts,tsx}\"",
     "test": "pnpm test:unit && pnpm test:dom && pnpm test:e2e",
     "test:unit": "rstest --project unit",
     "test:dom": "rstest --project dom",
@@ -48,6 +50,7 @@
     "jsdom": "^31.2.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
+    "tailwind-lint": "^0.17.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

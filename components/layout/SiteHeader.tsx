@@ -59,7 +59,7 @@ export function SiteHeader({
             alt={appName}
             width={32}
             height={32}
-            className="h-8 w-8 rounded-lg"
+            className="size-8 rounded-lg"
             priority
           />
           <span className="text-lg">{appName}</span>
@@ -77,7 +77,7 @@ export function SiteHeader({
                   key={item.key}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  className={`relative rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                     isActive
                       ? "text-brand-ink"
                       : "text-muted hover:text-foreground"
@@ -109,7 +109,7 @@ export function SiteHeader({
             <Link
               href={downloadItem.href}
               aria-current={pathname === downloadItem.href ? "page" : undefined}
-              className="hidden whitespace-nowrap rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-hover active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:inline-flex"
+              className="hidden rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.97] sm:inline-flex"
             >
               {downloadItem.label}
             </Link>
@@ -122,7 +122,7 @@ export function SiteHeader({
             aria-controls="mobile-navigation"
             aria-label={menuToggleLabel}
             whileTap={{ scale: 0.92 }}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground min-[1180px]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[1180px]:hidden"
           >
             <svg
               width="20"

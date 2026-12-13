@@ -129,10 +129,10 @@ export function HeroLogoZoom({ children }: { children: ReactNode }) {
   });
 
   return (
-    <div ref={wrapperRef} className="relative z-30 h-14 w-14 shrink-0">
+    <div ref={wrapperRef} className="relative z-30 size-14 shrink-0">
       <m.div
         style={{ x, y, scale, opacity, transformOrigin: "center center" }}
-        className="pointer-events-none absolute -top-63 -left-63 h-140 w-140 will-change-transform"
+        className="pointer-events-none absolute -top-63 -left-63 size-140 will-change-transform"
       >
         {children}
       </m.div>

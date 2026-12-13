@@ -91,7 +91,7 @@ export default async function UseCasePage({
             <li>
               <Link
                 href={`/${locale}`}
-                className="inline-flex min-h-[28px] items-center hover:text-foreground"
+                className="inline-flex min-h-7 items-center hover:text-foreground"
               >
                 {homeLabel}
               </Link>
@@ -100,7 +100,7 @@ export default async function UseCasePage({
             <li>
               <Link
                 href={`/${locale}/features`}
-                className="inline-flex min-h-[28px] items-center hover:text-foreground"
+                className="inline-flex min-h-7 items-center hover:text-foreground"
               >
                 {featuresLabel}
               </Link>
@@ -127,7 +127,7 @@ export default async function UseCasePage({
             {guide.highlights.map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <span
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -147,7 +147,7 @@ export default async function UseCasePage({
                 className="rounded-xl border border-border bg-surface-elevated p-5"
               >
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">
                     {idx + 1}
                   </span>
                   <div>

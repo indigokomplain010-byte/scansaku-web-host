@@ -27,7 +27,7 @@ export default function GlobalNotFound() {
         </p>
         <Link
           href="/id"
-          className="mt-6 inline-flex min-h-[40px] items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
+          className="mt-6 inline-flex min-h-10 items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover"
         >
           Beranda ScanSaku
         </Link>

@@ -42,7 +42,7 @@ export function SplashPreloader() {
                 alt={OFFICIAL_SITE_CONFIG.appName}
                 width={60}
                 height={60}
-                className="h-15 w-15 rounded-xl"
+                className="size-15 rounded-xl"
                 priority
               />
               {/* Garis pemindai biru berulang saat preloader aktif (CSS compositor) */}

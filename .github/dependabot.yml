@@ -4,10 +4,11 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
+      interval: "daily"
+      time: "09:23"
       timezone: "Asia/Makassar"
+    # Perbarui rentang versi di package.json (bersama ignore major, mirip ncu -t minor)
+    versioning-strategy: "increase"
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
@@ -22,9 +23,8 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
+      interval: "daily"
+      time: "09:53"
       timezone: "Asia/Makassar"
     open-pull-requests-limit: 5
     commit-message:

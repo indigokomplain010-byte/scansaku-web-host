@@ -13,7 +13,7 @@ export function LoadingState() {
           aria-hidden="true"
           viewBox="0 0 144 176"
           fill="none"
-          className="pointer-events-none absolute inset-0 h-full w-full text-brand"
+          className="pointer-events-none absolute inset-0 size-full text-brand"
         >
           <path
             d="M10 22V12a2 2 0 0 1 2-2h10M122 10h10a2 2 0 0 1 2 2v10M10 154v10a2 2 0 0 0 2 2h10M134 154v10a2 2 0 0 1-2 2h-10"

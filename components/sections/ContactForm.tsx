@@ -247,7 +247,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
               *
             </span>
           </Label>
-          <span className="text-xs tabular-nums text-muted">
+          <span className="text-xs text-muted tabular-nums">
             {message.length}/2000
           </span>
         </div>

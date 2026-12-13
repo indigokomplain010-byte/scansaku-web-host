@@ -53,7 +53,7 @@ export default async function PrivacyPage({
         </time>
       </p>
 
-      <div className="mt-6 rounded-2xl border border-brand/30 bg-brand-soft p-5 text-sm font-medium leading-relaxed text-foreground">
+      <div className="mt-6 rounded-2xl border border-brand/30 bg-brand-soft p-5 text-sm leading-relaxed font-medium text-foreground">
         {content.privacyPage.summaryCallout}
       </div>
 
@@ -68,7 +68,7 @@ export default async function PrivacyPage({
                 {section.points.map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
                       aria-hidden="true"
                     />
                     <span>{point}</span>

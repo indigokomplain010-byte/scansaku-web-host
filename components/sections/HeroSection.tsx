@@ -40,7 +40,7 @@ export function HeroSection({
                 alt={profile.name}
                 width={560}
                 height={560}
-                className="h-140 w-140 rounded-[160px] border-10 border-border"
+                className="size-140 rounded-[160px] border-10 border-border"
                 priority
               />
             </HeroLogoZoom>
@@ -51,7 +51,7 @@ export function HeroSection({
             </HeroLogoTitle>
           </div>
 
-          <p className="mt-5 max-w-2xl text-xl font-medium leading-snug text-foreground sm:text-2xl">
+          <p className="mt-5 max-w-2xl text-xl leading-snug font-medium text-foreground sm:text-2xl">
             {profile.tagline}
           </p>
 
@@ -96,7 +96,7 @@ export function HeroSection({
                 aria-hidden="true"
                 viewBox="0 0 264 560"
                 fill="none"
-                className="pointer-events-none absolute inset-0 h-full w-full text-brand"
+                className="pointer-events-none absolute inset-0 size-full text-brand"
               >
                 <path
                   d="M2 20V8a6 6 0 0 1 6-6h12M244 2h12a6 6 0 0 1 6 6v12M2 540v12a6 6 0 0 0 6 6h12M262 540v12a6 6 0 0 1-6 6h-12"
