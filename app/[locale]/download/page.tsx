@@ -1,16 +1,21 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { GuideStepsList } from "@/components/sections/GuideStepsList";
-import { Badge } from "@/components/ui/Badge";
+import { ApkQrCode } from "@/components/ui/ApkQrCode";
+import { Badge } from "@/components/ui/badge";
 import { OfficialCtaButton } from "@/components/ui/OfficialCtaButton";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getContent, isValidLocale } from "@/lib/content";
+import { fetchLatestReleaseInfo } from "@/lib/github/releases";
 import {
   buildBreadcrumbJsonLd,
   buildSoftwareApplicationJsonLd,
   serializeJsonLd,
 } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+
+// Revalidasi halaman unduhan setiap 1 jam agar ukuran APK rilis terbaru tetap akurat
+export const revalidate = 3600;
 
 export async function generateMetadata({
   params,
@@ -36,8 +41,22 @@ export default async function DownloadPage({
 
   const content = getContent(locale);
   const { profile, downloadPage, guides } = content;
+  const latestRelease = await fetchLatestReleaseInfo();
+  const resolvedVersion =
+    latestRelease.version ??
+    (profile.latestVersion
+      ? `v${profile.latestVersion}`
+      : downloadPage.versionFallback);
+  const resolvedApkSize =
+    profile.apkSizeLabel ??
+    latestRelease.apkSize ??
+    downloadPage.sizeFallback;
   const installSteps = guides.filter((step) => step.group === "install");
-  const jsonLd = buildSoftwareApplicationJsonLd(content, locale);
+  const jsonLd = buildSoftwareApplicationJsonLd(
+    content,
+    locale,
+    latestRelease.version
+  );
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: locale === "id" ? "Beranda" : "Home", path: `/${locale}` },
     { name: content.pages.download.heading, path: `/${locale}/download` },
@@ -98,15 +117,21 @@ export default async function DownloadPage({
             </div>
           </div>
 
+          <div className="mt-6">
+            <ApkQrCode
+              url={profile.latestApkUrl}
+              title={downloadPage.qrTitle}
+              description={downloadPage.qrDescription}
+            />
+          </div>
+
           <dl className="mt-8 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
             <div>
               <dt className="text-xs font-medium text-muted">
                 {downloadPage.versionLabel}
               </dt>
               <dd className="mt-1 text-sm font-semibold text-foreground">
-                {profile.latestVersion
-                  ? `v${profile.latestVersion}`
-                  : downloadPage.versionFallback}
+                {resolvedVersion}
               </dd>
             </div>
             <div>
@@ -114,7 +139,7 @@ export default async function DownloadPage({
                 {downloadPage.sizeLabel}
               </dt>
               <dd className="mt-1 text-sm font-semibold text-foreground">
-                {profile.apkSizeLabel ?? downloadPage.sizeFallback}
+                {resolvedApkSize}
               </dd>
             </div>
             <div>

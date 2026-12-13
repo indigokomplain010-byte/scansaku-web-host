@@ -1,10 +1,14 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "@rstest/core";
-import { getContent } from "@/lib/content";
-import { getAllUseCasePairs, getUseCases } from "@/lib/content/use-cases";
+import { getContent, isValidLocale } from "@/lib/content";
+import { getAllUseCasePairs, getUseCaseBySlug, getUseCases } from "@/lib/content/use-cases";
 import {
+  buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildHowToJsonLd,
   buildSoftwareApplicationJsonLd,
+  buildWebSiteJsonLd,
   serializeJsonLd,
 } from "@/lib/seo/json-ld";
 import {
@@ -98,5 +102,80 @@ describe("ScanSaku content integrity & bilingual parity", () => {
       getUseCases("id")[0].steps
     );
     expect(howToJsonLd.step.length).toBe(4);
+  });
+
+  it("maintains bilingual parity and valid screenshots for home workflowStages", () => {
+    expect(id.home.workflowStages.length).toBe(4);
+    expect(en.home.workflowStages.length).toBe(4);
+
+    const idShotIds = new Set(id.screenshots.map((s) => s.id));
+    const enShotIds = new Set(en.screenshots.map((s) => s.id));
+
+    for (let i = 0; i < id.home.workflowStages.length; i += 1) {
+      const stageId = id.home.workflowStages[i];
+      const stageEn = en.home.workflowStages[i];
+      expect(stageId.id).toBe(stageEn.id);
+      expect(stageId.stepNumber).toBe(stageEn.stepNumber);
+      expect(stageId.screenshotId).toBe(stageEn.screenshotId);
+      expect(idShotIds.has(stageId.screenshotId)).toBe(true);
+      expect(enShotIds.has(stageEn.screenshotId)).toBe(true);
+      expect(stageId.description).not.toContain("—");
+      expect(stageEn.description).not.toContain("—");
+    }
+  });
+
+  it("builds WebSite, BreadcrumbList, and version-overridden SoftwareApplication JSON-LD", () => {
+    const website = buildWebSiteJsonLd(id, "id");
+    expect(website["@type"]).toBe("WebSite");
+    expect(website.inLanguage).toBe("id");
+
+    const breadcrumbs = buildBreadcrumbJsonLd([
+      { name: "Beranda", path: "/id" },
+      { name: "Fitur", path: "/id/features" },
+    ]);
+    expect(breadcrumbs["@type"]).toBe("BreadcrumbList");
+    expect(breadcrumbs.itemListElement[0].position).toBe(1);
+    expect(breadcrumbs.itemListElement[1].position).toBe(2);
+
+    const overriddenApp = buildSoftwareApplicationJsonLd(en, "en", "v2.1.0");
+    expect(overriddenApp.softwareVersion).toBe("2.1.0");
+  });
+
+  it("validates locale resolution, use-case slug lookups, disk assets, and em-dash hygiene", () => {
+    expect(isValidLocale("id")).toBe(true);
+    expect(isValidLocale("en")).toBe(true);
+    expect(isValidLocale("fr")).toBe(false);
+
+    // Fallback ke default locale jika input tidak dikenali
+    expect(getContent("fr" as never).locale).toBe("id");
+
+    const pairs = getAllUseCasePairs();
+    for (const pair of pairs) {
+      expect(getUseCaseBySlug("id", pair.idSlug)?.slug).toBe(pair.idSlug);
+      expect(getUseCaseBySlug("en", pair.enSlug)?.slug).toBe(pair.enSlug);
+      expect(getUseCaseBySlug("id", pair.enSlug)).toBeUndefined();
+    }
+    expect(getUseCaseBySlug("id", "unknown-slug")).toBeUndefined();
+
+    // Verifikasi seluruh aset screenshot dan ikon profil benar-benar ada di disk
+    const publicDir = path.resolve(import.meta.dirname, "..", "public");
+    for (const content of [id, en]) {
+      const iconFile = path.join(
+        publicDir,
+        content.profile.iconPath.replace(/^\/+/, "")
+      );
+      expect(fs.existsSync(iconFile)).toBe(true);
+
+      for (const shot of content.screenshots) {
+        const shotFile = path.join(publicDir, shot.src.replace(/^\/+/, ""));
+        expect(fs.existsSync(shotFile)).toBe(true);
+      }
+    }
+
+    // Pastikan copywriting bebas filler em-dash '—'
+    const idJson = JSON.stringify(id);
+    const enJson = JSON.stringify(en);
+    expect(idJson).not.toContain("—");
+    expect(enJson).not.toContain("—");
   });
 });

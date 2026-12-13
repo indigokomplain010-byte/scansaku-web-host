@@ -3,6 +3,8 @@
 import { useReducedMotion } from "framer-motion";
 import * as m from "framer-motion/m";
 import { useEffect, useState, type ReactNode } from "react";
+import { useRouteLoading } from "@/components/providers/RouteLoadingProvider";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { LoadingState } from "@/components/ui/LoadingState";
 
 // Penanda sesi klien agar loading pindah halaman tidak muncul saat load awal (sudah ditangani SplashPreloader)
@@ -10,12 +12,16 @@ let hasNavigatedOnce = false;
 
 export default function LocaleTemplate({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(() => hasNavigatedOnce);
+  const { setIsRouteLoading } = useRouteLoading();
+  const { scrollToTop, scrollToTarget } = useSmoothScroll();
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     // Pastikan setiap perpindahan halaman tanpa hash langsung berada di paling atas
     if (!window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      scrollToTop(true);
+    } else {
+      scrollToTarget(window.location.hash, { immediate: true, offset: -84 });
     }
 
     if (!hasNavigatedOnce) {
@@ -23,13 +29,18 @@ export default function LocaleTemplate({ children }: { children: ReactNode }) {
       return;
     }
 
-    const duration = reducedMotion ? 100 : 350;
+    setIsRouteLoading(true);
+    const duration = reducedMotion ? 100 : 400;
     const timer = window.setTimeout(() => {
       setIsLoading(false);
+      setIsRouteLoading(false);
     }, duration);
 
-    return () => window.clearTimeout(timer);
-  }, [reducedMotion]);
+    return () => {
+      window.clearTimeout(timer);
+      setIsRouteLoading(false);
+    };
+  }, [reducedMotion, setIsRouteLoading, scrollToTop, scrollToTarget]);
 
   if (isLoading) {
     return (

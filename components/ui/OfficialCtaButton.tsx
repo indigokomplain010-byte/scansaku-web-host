@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface OfficialCtaButtonProps {
   href: string;
@@ -16,31 +18,29 @@ export function OfficialCtaButton({
   external = false,
   className = "",
 }: OfficialCtaButtonProps) {
-  const baseStyle =
-    "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
-  const variantStyle =
-    variant === "primary"
-      ? "bg-brand text-white hover:bg-brand-hover"
-      : "border border-border bg-surface-elevated text-foreground hover:bg-surface";
-
-  const combined = `${baseStyle} ${variantStyle} ${className}`.trim();
+  const buttonVariant = variant === "primary" ? "default" : "outline";
 
   if (external) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={combined}
+      <Button
+        asChild
+        variant={buttonVariant}
+        className={cn("h-auto min-h-11 px-5 py-3", className)}
       >
-        {children}
-      </a>
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>
+      </Button>
     );
   }
 
   return (
-    <Link href={href} className={combined}>
-      {children}
-    </Link>
+    <Button
+      asChild
+      variant={buttonVariant}
+      className={cn("h-auto min-h-11 px-5 py-3", className)}
+    >
+      <Link href={href}>{children}</Link>
+    </Button>
   );
 }

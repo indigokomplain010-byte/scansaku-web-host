@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { OfficialCtaButton } from "@/components/ui/OfficialCtaButton";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getContent, isValidLocale } from "@/lib/content";
 import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
@@ -47,18 +48,21 @@ export default async function AboutPage({
         subtitle={content.pages.about.subheading}
       />
 
-      <section className="mt-10 border-t border-border pt-8">
-        <h2 className="text-xl font-bold text-foreground">
-          {aboutPage.purposeTitle}
-        </h2>
-        <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
-          {aboutPage.purposeParagraphs.map((para) => (
-            <p key={para}>{para}</p>
-          ))}
-        </div>
-      </section>
+      <Reveal>
+        <section className="mt-10 border-t border-border pt-8">
+          <h2 className="text-xl font-bold text-foreground">
+            {aboutPage.purposeTitle}
+          </h2>
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
+            {aboutPage.purposeParagraphs.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
-      <section className="mt-10 rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8">
+      <Reveal delay={0.1}>
+        <section className="mt-10 rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8">
         <h2 className="text-xl font-bold text-foreground">
           {aboutPage.specsTitle}
         </h2>
@@ -117,16 +121,19 @@ export default async function AboutPage({
             {content.home.primaryCta}
           </OfficialCtaButton>
         </div>
-      </section>
+        </section>
+      </Reveal>
 
-      <section className="mt-10 border-t border-border pt-8">
-        <h2 className="text-lg font-bold text-foreground">
-          {aboutPage.buildFromSourceTitle}
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          {aboutPage.buildFromSourceNote}
-        </p>
-      </section>
+      <Reveal delay={0.12}>
+        <section className="mt-10 border-t border-border pt-8">
+          <h2 className="text-lg font-bold text-foreground">
+            {aboutPage.buildFromSourceTitle}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            {aboutPage.buildFromSourceNote}
+          </p>
+        </section>
+      </Reveal>
     </div>
     </>
   );

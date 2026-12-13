@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FeatureHighlightGrid } from "@/components/sections/FeatureHighlightGrid";
 import { OfficialCtaButton } from "@/components/ui/OfficialCtaButton";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getContent, isValidLocale } from "@/lib/content";
 import { getUseCases } from "@/lib/content/use-cases";
@@ -60,23 +61,25 @@ export default async function FeaturesPage({
           />
         </div>
 
-        <section className="mt-10 border-t border-border pt-8">
-          <h2 className="text-lg font-bold text-foreground">
-            {locale === "id" ? "Panduan Penggunaan" : "Workflow Guides"}
-          </h2>
-          <ul className="mt-4 grid gap-3 md:grid-cols-3">
-            {useCases.map((uc) => (
-              <li key={uc.slug}>
-                <Link
-                  href={`/${locale}/use-cases/${uc.slug}`}
-                  className="block rounded-xl border border-border bg-surface p-4 text-sm font-medium text-foreground transition-colors hover:border-brand/40"
-                >
-                  {uc.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Reveal>
+          <section className="mt-10 border-t border-border pt-8">
+            <h2 className="text-lg font-bold text-foreground">
+              {locale === "id" ? "Panduan Penggunaan" : "Workflow Guides"}
+            </h2>
+            <ul className="mt-4 grid gap-3 md:grid-cols-3">
+              {useCases.map((uc) => (
+                <li key={uc.slug}>
+                  <Link
+                    href={`/${locale}/use-cases/${uc.slug}`}
+                    className="block rounded-xl border border-border bg-surface p-4 text-sm font-medium text-foreground transition-colors hover:border-brand/40"
+                  >
+                    {uc.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
 
         <div className="mt-10 flex flex-wrap gap-3">
           <OfficialCtaButton href={`/${locale}/download`} variant="primary">

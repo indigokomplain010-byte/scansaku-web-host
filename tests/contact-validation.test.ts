@@ -4,6 +4,7 @@ import {
   buildGitHubIssueUri,
   buildGmailComposeUri,
   formatContactDraftText,
+  sanitizeMultiline,
   sanitizeSingleLine,
   validateContactForm,
 } from "@/lib/validation/contact";
@@ -114,5 +115,63 @@ describe("contact validation & URI sanitization", () => {
 
     expect(mailto.length).toBeLessThanOrEqual(1850);
     expect(() => decodeURIComponent(mailto)).not.toThrow();
+  });
+
+  it("enforces exact inclusive min/max field boundaries, category validation, and multiline sanitization", () => {
+    const exactMin = validateContactForm(
+      {
+        name: "Bo",
+        email: "a@b.id",
+        category: "question",
+        subject: "Abc",
+        message: "1234567890",
+      },
+      "id"
+    );
+    expect(exactMin.valid).toBe(true);
+
+    const exactMax = validateContactForm(
+      {
+        name: "N".repeat(80),
+        email: `${"a".repeat(108)}@example.com`,
+        category: "bug",
+        subject: "S".repeat(120),
+        message: "M".repeat(2000),
+      },
+      "en"
+    );
+    expect(exactMax.valid).toBe(true);
+
+    const overMax = validateContactForm(
+      {
+        name: "N".repeat(81),
+        email: `${"a".repeat(110)}@example.com`,
+        category: "invalid" as never,
+        subject: "S".repeat(121),
+        message: "M".repeat(2001),
+      },
+      "id"
+    );
+    expect(overMax.valid).toBe(false);
+    expect(overMax.errors.name).toBeDefined();
+    expect(overMax.errors.email).toBeDefined();
+    expect(overMax.errors.category).toBeDefined();
+    expect(overMax.errors.subject).toBeDefined();
+    expect(overMax.errors.message).toBeDefined();
+
+    // Kontrol null dan BEL harus dibersihkan sementara newline tetap dipertahankan pada pesan
+    const cleanMultiline = sanitizeMultiline("Baris 1\u0000\u0007\nBaris 2");
+    expect(cleanMultiline).toBe("Baris 1\nBaris 2");
+
+    // Emoji multi-byte di batas truncation 1850 char tidak boleh memecah urutan %XX
+    const emojiMailto = buildContactMailtoUri({
+      name: "Budi",
+      email: "budi@example.com",
+      category: "question",
+      subject: "Emoji test",
+      message: "Dokumen📄 ".repeat(220),
+    });
+    expect(emojiMailto.length).toBeLessThanOrEqual(1850);
+    expect(() => decodeURIComponent(emojiMailto)).not.toThrow();
   });
 });

@@ -109,6 +109,16 @@ export interface UseCaseGuide {
   faqIds: string[];
 }
 
+export interface ScanWorkflowStage {
+  id: string;
+  stepNumber: 1 | 2 | 3 | 4;
+  tabLabel: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  screenshotId: string;
+}
+
 export interface NavigationItem {
   key: PageKey;
   label: string;
@@ -137,6 +147,10 @@ export interface SiteContent {
     privacyBannerPoints: string[];
     screenshotsPreviewTitle: string;
     screenshotsPreviewCta: string;
+    workflowTitle: string;
+    workflowSubtitle: string;
+    workflowViewScreenshotLabel: string;
+    workflowStages: ScanWorkflowStage[];
   };
   featuresPage: {
     viewScreenshotLabel: string;
@@ -183,6 +197,8 @@ export interface SiteContent {
     securityTitle: string;
     securityPoints: string[];
     installTitle: string;
+    qrTitle: string;
+    qrDescription: string;
   };
   contactPage: {
     channelsTitle: string;

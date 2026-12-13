@@ -53,9 +53,11 @@ export function ReleaseTimeline({
               {release.releaseDate}
             </time>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            {release.summary}
-          </p>
+          {release.summary ? (
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {release.summary}
+            </p>
+          ) : null}
 
           {[
             { label: addedLabel, items: release.added },
@@ -69,8 +71,8 @@ export function ReleaseTimeline({
                   {group.label}
                 </h3>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
-                  {group.items.map((entry) => (
-                    <li key={entry}>{entry}</li>
+                  {group.items.map((entry, idx) => (
+                    <li key={`${group.label}-${idx}`}>{entry}</li>
                   ))}
                 </ul>
               </div>

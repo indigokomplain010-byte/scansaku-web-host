@@ -1,15 +1,21 @@
 import { getContent } from "@/lib/content";
 import { getUseCases } from "@/lib/content/use-cases";
+import { fetchLatestReleaseInfo } from "@/lib/github/releases";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
-export function GET() {
+export async function GET() {
   const siteUrl = getSiteUrl();
   const id = getContent("id");
   const en = getContent("en");
   const idUseCases = getUseCases("id");
   const enUseCases = getUseCases("en");
+  const latestRelease = await fetchLatestReleaseInfo();
+  const resolvedVersion =
+    latestRelease.version?.replace(/^v/i, "") ??
+    id.profile.latestVersion ??
+    "See GitHub Releases";
 
   const lines = [
     `# ${id.profile.name}`,
@@ -21,7 +27,7 @@ export function GET() {
     "## Official Facts",
     `- Platform: ${id.profile.minAndroidVersion}, ${id.profile.architecture}`,
     `- Built with: ${id.profile.techStack.join(", ")}`,
-    `- Version: ${id.profile.latestVersion ?? "See GitHub Releases"}`,
+    `- Version: ${resolvedVersion}`,
     `- Permissions: Camera only (no internet permission)`,
     `- License: ${id.profile.licenseName}`,
     `- Repository: ${id.profile.repoUrl}`,

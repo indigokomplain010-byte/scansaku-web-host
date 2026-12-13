@@ -1,6 +1,12 @@
 "use client";
 
+import { AlertCircleIcon } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { OFFICIAL_SITE_CONFIG } from "@/lib/content/site-config";
 import type { Locale, SiteContent } from "@/lib/content/types";
 import {
@@ -25,29 +31,19 @@ function FieldError({ id, message }: { id: string; message?: string }) {
     <p
       id={id}
       role="alert"
-      className="mt-1.5 flex items-start gap-1.5 text-xs text-red-600 dark:text-red-400"
+      className="mt-1.5 flex items-start gap-1.5 text-xs text-destructive"
     >
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="mt-0.5 shrink-0"
+      <AlertCircleIcon
+        className="mt-0.5 size-3.5 shrink-0"
         aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 8v4M12 16h.01" />
-      </svg>
+      />
       <span>{message}</span>
     </p>
   );
 }
 
 export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
+  const { scrollToTarget } = useSmoothScroll();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [category, setCategory] = useState<ContactCategory>("question");
@@ -71,7 +67,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
     issue?: string;
   } | null>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
-    "idle"
+    "idle",
   );
 
   const handleCopyDraft = async () => {
@@ -88,7 +84,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
     event.preventDefault();
     const result = validateContactForm(
       { name, email, category, subject, message },
-      locale
+      locale,
     );
 
     if (!result.valid) {
@@ -109,12 +105,9 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
         const el = document.getElementById(`contact-${firstErrorField}`);
         if (el) {
           const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
+            "(prefers-reduced-motion: reduce)",
           ).matches;
-          el.scrollIntoView({
-            behavior: reducedMotion ? "instant" : "smooth",
-            block: "center",
-          });
+          scrollToTarget(el, { immediate: reducedMotion, offset: -100 });
           el.focus({ preventScroll: true });
         }
       }
@@ -140,23 +133,20 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="min-w-0 space-y-4">
       <p className="rounded-xl border border-border bg-surface p-3.5 text-xs leading-relaxed text-muted">
         {formNote}
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="contact-name"
-            className="block text-sm font-medium text-foreground"
-          >
-            {labels.name}{" "}
-            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label htmlFor="contact-name">
+            {labels.name}
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
-          </label>
-          <input
+          </Label>
+          <Input
             id="contact-name"
             name="name"
             type="text"
@@ -171,22 +161,19 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             }}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="min-h-11 rounded-xl bg-background px-3.5 py-2.5"
           />
           <FieldError id="contact-name-error" message={errors.name} />
         </div>
 
-        <div>
-          <label
-            htmlFor="contact-email"
-            className="block text-sm font-medium text-foreground"
-          >
-            {labels.email}{" "}
-            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label htmlFor="contact-email">
+            {labels.email}
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
-          </label>
-          <input
+          </Label>
+          <Input
             id="contact-email"
             name="email"
             type="email"
@@ -201,26 +188,21 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             }}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="min-h-11 rounded-xl bg-background px-3.5 py-2.5"
           />
           <FieldError id="contact-email-error" message={errors.email} />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="contact-category"
-            className="block text-sm font-medium text-foreground"
-          >
-            {labels.category}
-          </label>
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label htmlFor="contact-category">{labels.category}</Label>
           <select
             id="contact-category"
             name="category"
             value={category}
             onChange={(e) => setCategory(e.target.value as ContactCategory)}
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="min-h-11 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             <option value="question">{labels.categories.question}</option>
             <option value="suggestion">{labels.categories.suggestion}</option>
@@ -228,17 +210,14 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
           </select>
         </div>
 
-        <div>
-          <label
-            htmlFor="contact-subject"
-            className="block text-sm font-medium text-foreground"
-          >
-            {labels.subject}{" "}
-            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label htmlFor="contact-subject">
+            {labels.subject}
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
-          </label>
-          <input
+          </Label>
+          <Input
             id="contact-subject"
             name="subject"
             type="text"
@@ -254,28 +233,25 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             aria-describedby={
               errors.subject ? "contact-subject-error" : undefined
             }
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="min-h-11 rounded-xl bg-background px-3.5 py-2.5"
           />
           <FieldError id="contact-subject-error" message={errors.subject} />
         </div>
       </div>
 
-      <div>
+      <div className="flex min-w-0 flex-col gap-1.5">
         <div className="flex items-center justify-between gap-2">
-          <label
-            htmlFor="contact-message"
-            className="block text-sm font-medium text-foreground"
-          >
-            {labels.message}{" "}
-            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+          <Label htmlFor="contact-message">
+            {labels.message}
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
-          </label>
+          </Label>
           <span className="text-xs tabular-nums text-muted">
             {message.length}/2000
           </span>
         </div>
-        <textarea
+        <Textarea
           id="contact-message"
           name="message"
           rows={5}
@@ -288,29 +264,33 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             clearFieldError("message");
           }}
           aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className="mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          aria-describedby={
+            errors.message ? "contact-message-error" : undefined
+          }
+          className="rounded-xl bg-background px-3.5 py-2.5"
         />
         <FieldError id="contact-message-error" message={errors.message} />
       </div>
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
-        <button
-          type="submit"
-          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >
+        <Button type="submit" className="h-auto min-h-11 px-5 py-3">
           {labels.submitEmail}
-        </button>
+        </Button>
 
-        {actionLinks?.issue ? (
-          <a
-            href={actionLinks.issue}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-surface-elevated px-5 py-3 text-sm font-semibold text-foreground hover:bg-surface"
+        {category === "bug" || actionLinks?.issue ? (
+          <Button
+            asChild
+            variant="outline"
+            className="h-auto min-h-11 px-5 py-3"
           >
-            {labels.submitIssue}
-          </a>
+            <a
+              href={actionLinks?.issue ?? OFFICIAL_SITE_CONFIG.issuesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {labels.submitIssue}
+            </a>
+          </Button>
         ) : null}
       </div>
 
@@ -326,19 +306,22 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
           </p>
 
           <div className="flex flex-wrap gap-2">
-            <a
-              href={actionLinks.gmail}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center rounded-lg bg-brand px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-            >
-              {locale === "id" ? "Buka di Gmail Web" : "Open in Gmail Web"}
-            </a>
+            <Button asChild size="sm" className="min-h-9 px-3.5">
+              <a
+                href={actionLinks.gmail}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {locale === "id" ? "Buka di Gmail Web" : "Open in Gmail Web"}
+              </a>
+            </Button>
 
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={handleCopyDraft}
-              className="inline-flex min-h-[36px] cursor-pointer items-center rounded-lg border border-border bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="min-h-9 px-3.5"
             >
               {copyStatus === "copied"
                 ? locale === "id"
@@ -351,14 +334,18 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
                   : locale === "id"
                     ? "Salin Draf Pesan"
                     : "Copy Email Draft"}
-            </button>
+            </Button>
 
-            <a
-              href={actionLinks.mailto}
-              className="inline-flex min-h-[36px] items-center rounded-lg border border-border bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="min-h-9 px-3.5 text-brand-ink"
             >
-              {locale === "id" ? "Coba Aplikasi Email" : "Try Mail App"}
-            </a>
+              <a href={actionLinks.mailto}>
+                {locale === "id" ? "Coba Aplikasi Email" : "Try Mail App"}
+              </a>
+            </Button>
           </div>
         </output>
       ) : null}
