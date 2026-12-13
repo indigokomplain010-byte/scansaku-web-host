@@ -39,4 +39,4 @@ jobs:
         run: pnpm typecheck
 
       - name: Run unit & component DOM tests
-        run: pnpm test
+        run: pnpm test:unit && pnpm test:dom
