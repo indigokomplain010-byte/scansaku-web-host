@@ -101,7 +101,7 @@ export function ScanWorkflowTabs({
                 <TabsTrigger
                   key={stage.id}
                   value={stage.id}
-                  className="min-h-8.5 whitespace-normal px-2 py-1 text-center text-[11px] leading-tight sm:min-h-10.5 sm:px-2.5 sm:py-2 sm:text-sm"
+                  className="min-h-8.5 px-2 py-1 text-center text-[11px] leading-tight whitespace-normal sm:min-h-10.5 sm:px-2.5 sm:py-2 sm:text-sm"
                 >
                   <span className="font-semibold text-brand-ink">
                     {stage.stepNumber}.
@@ -153,7 +153,7 @@ export function ScanWorkflowTabs({
                                 className="flex items-start gap-2.5"
                               >
                                 <span
-                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                                  className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
                                   aria-hidden="true"
                                 />
                                 <span>{item}</span>
@@ -185,7 +185,7 @@ export function ScanWorkflowTabs({
                                 width={shot.width}
                                 height={shot.height}
                                 sizes="(max-width: 767px) 140px, 220px"
-                                className="h-auto w-auto rounded-lg border border-border transition-transform duration-200 group-hover:scale-[1.02] sm:max-h-62.5 md:max-h-none md:w-full md:max-w-55 md:rounded-xl"
+                                className="size-auto rounded-lg border border-border transition-transform duration-200 group-hover:scale-[1.02] sm:max-h-62.5 md:max-h-none md:w-full md:max-w-55 md:rounded-xl"
                               />
                             </Link>
                           </div>

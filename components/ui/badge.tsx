@@ -18,10 +18,10 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-surface hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        neutral: "rounded-md border-border bg-surface text-foreground px-2.5 py-1",
-        brand: "rounded-md border-brand/30 bg-brand-soft text-brand-ink px-2.5 py-1",
+        neutral: "rounded-md border-border bg-surface px-2.5 py-1 text-foreground",
+        brand: "rounded-md border-brand/30 bg-brand-soft px-2.5 py-1 text-brand-ink",
         android:
-          "rounded-md border-android-accent/35 bg-android-soft text-android-accent px-2.5 py-1",
+          "rounded-md border-android-accent/35 bg-android-soft px-2.5 py-1 text-android-accent",
       },
     },
     defaultVariants: {

@@ -36,7 +36,7 @@ export function FaqAccordion({ faqs, categoryLabels }: FaqAccordionProps) {
               <span>{faq.question}</span>
             </span>
           </AccordionTrigger>
-          <AccordionContent className="border-t border-border px-5 pt-4 pb-4 text-sm leading-relaxed text-muted">
+          <AccordionContent className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted">
             {faq.answer}
           </AccordionContent>
         </AccordionItem>

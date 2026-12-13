@@ -91,7 +91,7 @@ export default async function LocaleLayout({
               <SplashPreloader />
               <a
                 href="#main-content"
-                className="sr-only! focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+                className="fixed -top-20 left-3 z-50 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white focus:top-3"
               >
                 {locale === "id"
                   ? "Langsung ke konten utama"

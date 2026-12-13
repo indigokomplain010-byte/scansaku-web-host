@@ -7,8 +7,8 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # Berjalan setiap Senin pukul 01:00 UTC (09:00 WITA)
-    - cron: "0 1 * * 1"
+    # Berjalan setiap hari pukul 01:23 UTC (09:23 WITA)
+    - cron: "23 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,17 +20,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v5
         with:
           version: 12
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
 
       - name: Run pnpm audit
-        run: pnpm audit --audit-level=moderate
+        run: pnpm audit

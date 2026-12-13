@@ -17,7 +17,7 @@ export function GuideStepsList({ steps }: GuideStepsListProps) {
             className="rounded-xl border border-border bg-surface-elevated p-5"
           >
             <div className="flex items-start gap-3.5">
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">
+              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">
                 {step.stepNumber}
               </span>
               <div className="flex-1">

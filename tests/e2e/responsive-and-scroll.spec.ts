@@ -75,7 +75,7 @@ test.describe("Responsive overflow, error-free rendering & scroll progress reset
     expect(scrollY).toBe(0);
 
     const progressStyle = await page
-      .locator("div.fixed.top-0.right-0.left-0.z-50")
+      .locator("div.fixed.inset-x-0.top-0.z-50")
       .getAttribute("style");
     expect(progressStyle).toContain("scaleX(0)");
   });

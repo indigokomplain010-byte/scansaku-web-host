@@ -41,7 +41,7 @@ export function ApkQrCode({ url, title, description }: ApkQrCodeProps) {
           <path d={pathData} fill="#0f172a" />
         </svg>
       </div>
-      <div className="min-w-0 max-w-xs">
+      <div className="max-w-xs min-w-0">
         <p className="text-sm font-semibold text-foreground">{title}</p>
         <p className="mt-1 text-xs leading-relaxed text-muted">{description}</p>
       </div>

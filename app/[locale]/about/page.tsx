@@ -105,7 +105,7 @@ export default async function AboutPage({
           {profile.licenseSummary.map((item) => (
             <li key={item} className="flex items-start gap-2">
               <span
-                className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
                 aria-hidden="true"
               />
               <span>{item}</span>

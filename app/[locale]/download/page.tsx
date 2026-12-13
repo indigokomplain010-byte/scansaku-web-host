@@ -88,7 +88,7 @@ export default async function DownloadPage({
                 alt={profile.name}
                 width={64}
                 height={64}
-                className="h-16 w-16 rounded-2xl border border-border"
+                className="size-16 rounded-2xl border border-border"
                 priority
               />
               <div>
@@ -110,7 +110,7 @@ export default async function DownloadPage({
                 href={profile.releasesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[28px] items-center text-xs font-medium text-brand-ink hover:underline"
+                className="inline-flex min-h-7 items-center text-xs font-medium text-brand-ink hover:underline"
               >
                 {downloadPage.allReleasesLabel}
               </a>
@@ -162,7 +162,7 @@ export default async function DownloadPage({
               {downloadPage.securityPoints.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
                   <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                    className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
                     aria-hidden="true"
                   />
                   <span>{point}</span>
