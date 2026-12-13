@@ -5,16 +5,21 @@ import { FeatureHighlightGrid } from "@/components/sections/FeatureHighlightGrid
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ScanWorkflowTabs } from "@/components/sections/ScanWorkflowTabs";
 import { OfficialCtaButton } from "@/components/ui/OfficialCtaButton";
+import { ParallaxLayer } from "@/components/ui/ParallaxLayer";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getContent, isValidLocale } from "@/lib/content";
 import { getUseCases } from "@/lib/content/use-cases";
+import { fetchLatestReleaseInfo } from "@/lib/github/releases";
 import {
   buildSoftwareApplicationJsonLd,
   buildWebSiteJsonLd,
   serializeJsonLd,
 } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+
+// Revalidasi beranda setiap 1 jam agar versi rilis terbaru tetap sinkron
+export const revalidate = 3600;
 
 export async function generateMetadata({
   params,
@@ -40,9 +45,15 @@ export default async function HomePage({
 
   const content = getContent(locale);
   const useCases = getUseCases(locale);
+  const latestRelease = await fetchLatestReleaseInfo();
   const featuredScreenshot = content.screenshots[0];
+  const darkScreenshot = content.screenshots[1];
   const previewScreenshots = content.screenshots.slice(0, 4);
-  const appJsonLd = buildSoftwareApplicationJsonLd(content, locale);
+  const appJsonLd = buildSoftwareApplicationJsonLd(
+    content,
+    locale,
+    latestRelease.version
+  );
   const siteJsonLd = buildWebSiteJsonLd(content, locale);
 
   const quickSpecs =
@@ -75,6 +86,8 @@ export default async function HomePage({
         locale={locale}
         content={content}
         featuredScreenshot={featuredScreenshot}
+        darkScreenshot={darkScreenshot}
+        latestVersion={latestRelease.version}
       />
 
       <Reveal>
@@ -106,16 +119,14 @@ export default async function HomePage({
         </section>
       </Reveal>
 
-      <Reveal>
-        <ScanWorkflowTabs
-          locale={locale}
-          title={content.home.workflowTitle}
-          subtitle={content.home.workflowSubtitle}
-          viewScreenshotLabel={content.home.workflowViewScreenshotLabel}
-          stages={content.home.workflowStages}
-          screenshots={content.screenshots}
-        />
-      </Reveal>
+      <ScanWorkflowTabs
+        locale={locale}
+        title={content.home.workflowTitle}
+        subtitle={content.home.workflowSubtitle}
+        viewScreenshotLabel={content.home.workflowViewScreenshotLabel}
+        stages={content.home.workflowStages}
+        screenshots={content.screenshots}
+      />
 
       <section className="overflow-x-clip border-y border-border bg-surface py-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -151,7 +162,7 @@ export default async function HomePage({
 
       {previewScreenshots.length > 0 ? (
         <Reveal>
-          <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <section className="mx-auto max-w-6xl overflow-x-clip px-4 py-14 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeader title={content.home.screenshotsPreviewTitle} />
               <OfficialCtaButton
@@ -162,29 +173,30 @@ export default async function HomePage({
               </OfficialCtaButton>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-4 py-6 sm:grid-cols-4">
               {previewScreenshots.map((shot, idx) => (
-                <Reveal
+                <ParallaxLayer
                   key={shot.id}
-                  variant="scaleIn"
-                  delay={idx * 0.1}
+                  offset={idx % 2 === 0 ? 32 : -28}
                   className="flex"
                 >
-                  <Link
-                    href={`/${locale}/screenshots#${shot.id}`}
-                    aria-label={shot.title}
-                    className="group w-full overflow-hidden rounded-2xl border border-border bg-surface p-2 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                  >
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={shot.width}
-                      height={shot.height}
-                      className="h-auto w-full rounded-xl transition-transform duration-200 group-hover:scale-[1.02]"
-                      sizes="(max-width: 640px) 45vw, 240px"
-                    />
-                  </Link>
-                </Reveal>
+                  <Reveal variant="scaleIn" delay={idx * 0.1} className="flex w-full">
+                    <Link
+                      href={`/${locale}/screenshots#${shot.id}`}
+                      aria-label={shot.title}
+                      className="group w-full overflow-hidden rounded-2xl border border-border bg-surface p-2 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        className="h-auto w-full rounded-xl transition-transform duration-200 group-hover:scale-[1.02]"
+                        sizes="(max-width: 640px) 45vw, 240px"
+                      />
+                    </Link>
+                  </Reveal>
+                </ParallaxLayer>
               ))}
             </div>
           </section>

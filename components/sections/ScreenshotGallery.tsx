@@ -1,7 +1,7 @@
 "use client";
 
 import * as m from "framer-motion/m";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -136,18 +136,19 @@ export function ScreenshotGallery({
             className="flex max-h-[92vh] w-full max-w-[calc(100%-1.5rem)] flex-col gap-3 rounded-2xl border border-border bg-surface-elevated p-4 sm:max-w-lg sm:p-6"
           >
             <DialogHeader className="flex-row items-center justify-between gap-3 space-y-0 text-left">
-              <DialogTitle className="truncate text-sm font-semibold text-foreground sm:text-base">
+              <DialogTitle className="min-w-0 flex-1 text-sm font-semibold text-foreground sm:text-base">
                 {activeShot.title}
               </DialogTitle>
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
+                size="icon-sm"
                 onClick={() => setActiveIndex(null)}
                 aria-label={closeLabel}
+                title={closeLabel}
                 className="shrink-0"
               >
-                {closeLabel}
+                <XIcon />
               </Button>
             </DialogHeader>
 

@@ -9,10 +9,13 @@ import { getSiteUrl } from "./site-url";
 // Menghasilkan JSON-LD SoftwareApplication faktual tanpa rating/jumlah pengguna fiktif
 export function buildSoftwareApplicationJsonLd(
   content: SiteContent,
-  locale: Locale
+  locale: Locale,
+  versionOverride?: string | null
 ) {
   const { profile, features, screenshots } = content;
   const siteUrl = getSiteUrl();
+  const resolvedVersion =
+    versionOverride?.replace(/^v/i, "") ?? profile.latestVersion;
 
   return {
     "@context": "https://schema.org",
@@ -30,7 +33,7 @@ export function buildSoftwareApplicationJsonLd(
     sameAs: [profile.repoUrl],
     featureList: features.flatMap((cat) => cat.items.map((item) => item.title)),
     screenshot: screenshots.map((shot) => `${siteUrl}${shot.src}`),
-    ...(profile.latestVersion ? { softwareVersion: profile.latestVersion } : {}),
+    ...(resolvedVersion ? { softwareVersion: resolvedVersion } : {}),
     offers: {
       "@type": "Offer",
       price: "0",

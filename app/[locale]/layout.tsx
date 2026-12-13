@@ -10,6 +10,7 @@ import {
   DeferredFooter,
   RouteLoadingProvider,
 } from "@/components/providers/RouteLoadingProvider";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { getContent, isValidLocale, SUPPORTED_LOCALES } from "@/lib/content";
@@ -85,36 +86,38 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <MotionProvider>
           <RouteLoadingProvider>
-            <ScrollProgress />
-            <SplashPreloader />
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-            >
-              {locale === "id"
-                ? "Langsung ke konten utama"
-                : "Skip to main content"}
-            </a>
+            <SmoothScrollProvider>
+              <ScrollProgress />
+              <SplashPreloader />
+              <a
+                href="#main-content"
+                className="sr-only! focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+              >
+                {locale === "id"
+                  ? "Langsung ke konten utama"
+                  : "Skip to main content"}
+              </a>
 
-            <SiteHeader
-              locale={locale}
-              appName={content.profile.name}
-              iconPath={content.profile.iconPath}
-              nav={content.nav}
-            />
+              <SiteHeader
+                locale={locale}
+                appName={content.profile.name}
+                iconPath={content.profile.iconPath}
+                nav={content.nav}
+              />
 
-            <main
-              id="main-content"
-              tabIndex={-1}
-              className="flex-1 overflow-x-clip outline-none"
-            >
-              {children}
-            </main>
+              <main
+                id="main-content"
+                tabIndex={-1}
+                className="flex-1 overflow-x-clip outline-none"
+              >
+                {children}
+              </main>
 
-            <DeferredFooter>
-              <SiteFooter content={content} />
-            </DeferredFooter>
-            <BackToTopButton locale={locale} />
+              <DeferredFooter>
+                <SiteFooter content={content} />
+              </DeferredFooter>
+              <BackToTopButton locale={locale} />
+            </SmoothScrollProvider>
           </RouteLoadingProvider>
         </MotionProvider>
       </body>

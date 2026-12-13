@@ -5,6 +5,7 @@ import * as m from "framer-motion/m";
 import { ArrowUpIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useRouteLoading } from "@/components/providers/RouteLoadingProvider";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/content/types";
 
@@ -17,6 +18,7 @@ const SCROLL_THRESHOLD_PX = 400;
 export function BackToTopButton({ locale }: BackToTopButtonProps) {
   const [visible, setVisible] = useState(false);
   const { isRouteLoading } = useRouteLoading();
+  const { scrollToTop } = useSmoothScroll();
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -33,11 +35,7 @@ export function BackToTopButton({ locale }: BackToTopButtonProps) {
   const shouldShow = visible && !isRouteLoading;
 
   const handleClick = () => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: reducedMotion ? "instant" : "smooth",
-    });
+    scrollToTop(Boolean(reducedMotion));
   };
 
   return (

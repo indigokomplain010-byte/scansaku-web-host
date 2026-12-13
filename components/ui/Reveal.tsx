@@ -18,10 +18,10 @@ const INITIAL_OFFSETS: Record<
   RevealVariant,
   { opacity: number; x?: number; y?: number; scale?: number }
 > = {
-  fadeUp: { opacity: 0, y: 28 },
-  fadeLeft: { opacity: 0, x: -28 },
-  fadeRight: { opacity: 0, x: 28 },
-  scaleIn: { opacity: 0, y: 18, scale: 0.96 },
+  fadeUp: { opacity: 0.18, y: 22 },
+  fadeLeft: { opacity: 0.18, x: -22 },
+  fadeRight: { opacity: 0.18, x: 22 },
+  scaleIn: { opacity: 0.18, y: 16, scale: 0.96 },
 };
 
 const VISIBLE_STATE = { opacity: 1, x: 0, y: 0, scale: 1 };
@@ -30,8 +30,8 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  duration = 0.65,
-  amount = 0.15,
+  duration = 0.55,
+  amount = 0.06,
   variant = "fadeUp",
 }: RevealProps) {
   return (

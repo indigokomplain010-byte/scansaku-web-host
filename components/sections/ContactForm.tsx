@@ -2,6 +2,7 @@
 
 import { AlertCircleIcon } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,15 +31,19 @@ function FieldError({ id, message }: { id: string; message?: string }) {
     <p
       id={id}
       role="alert"
-      className="mt-1.5 flex items-start gap-1.5 text-xs text-red-600 dark:text-red-400"
+      className="mt-1.5 flex items-start gap-1.5 text-xs text-destructive"
     >
-      <AlertCircleIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+      <AlertCircleIcon
+        className="mt-0.5 size-3.5 shrink-0"
+        aria-hidden="true"
+      />
       <span>{message}</span>
     </p>
   );
 }
 
 export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
+  const { scrollToTarget } = useSmoothScroll();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [category, setCategory] = useState<ContactCategory>("question");
@@ -62,7 +67,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
     issue?: string;
   } | null>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
-    "idle"
+    "idle",
   );
 
   const handleCopyDraft = async () => {
@@ -79,7 +84,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
     event.preventDefault();
     const result = validateContactForm(
       { name, email, category, subject, message },
-      locale
+      locale,
     );
 
     if (!result.valid) {
@@ -100,12 +105,9 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
         const el = document.getElementById(`contact-${firstErrorField}`);
         if (el) {
           const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
+            "(prefers-reduced-motion: reduce)",
           ).matches;
-          el.scrollIntoView({
-            behavior: reducedMotion ? "instant" : "smooth",
-            block: "center",
-          });
+          scrollToTarget(el, { immediate: reducedMotion, offset: -100 });
           el.focus({ preventScroll: true });
         }
       }
@@ -140,7 +142,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
         <div className="flex min-w-0 flex-col gap-1.5">
           <Label htmlFor="contact-name">
             {labels.name}
-            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
           </Label>
@@ -159,7 +161,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             }}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className="min-h-[44px] rounded-xl bg-background px-3.5 py-2.5"
+            className="min-h-11 rounded-xl bg-background px-3.5 py-2.5"
           />
           <FieldError id="contact-name-error" message={errors.name} />
         </div>
@@ -167,7 +169,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
         <div className="flex min-w-0 flex-col gap-1.5">
           <Label htmlFor="contact-email">
             {labels.email}
-            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
           </Label>
@@ -186,7 +188,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             }}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className="min-h-[44px] rounded-xl bg-background px-3.5 py-2.5"
+            className="min-h-11 rounded-xl bg-background px-3.5 py-2.5"
           />
           <FieldError id="contact-email-error" message={errors.email} />
         </div>
@@ -200,7 +202,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             name="category"
             value={category}
             onChange={(e) => setCategory(e.target.value as ContactCategory)}
-            className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="min-h-11 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             <option value="question">{labels.categories.question}</option>
             <option value="suggestion">{labels.categories.suggestion}</option>
@@ -211,7 +213,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
         <div className="flex min-w-0 flex-col gap-1.5">
           <Label htmlFor="contact-subject">
             {labels.subject}
-            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
           </Label>
@@ -231,7 +233,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             aria-describedby={
               errors.subject ? "contact-subject-error" : undefined
             }
-            className="min-h-[44px] rounded-xl bg-background px-3.5 py-2.5"
+            className="min-h-11 rounded-xl bg-background px-3.5 py-2.5"
           />
           <FieldError id="contact-subject-error" message={errors.subject} />
         </div>
@@ -241,7 +243,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
         <div className="flex items-center justify-between gap-2">
           <Label htmlFor="contact-message">
             {labels.message}
-            <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
           </Label>
@@ -262,25 +264,27 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
             clearFieldError("message");
           }}
           aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? "contact-message-error" : undefined}
+          aria-describedby={
+            errors.message ? "contact-message-error" : undefined
+          }
           className="rounded-xl bg-background px-3.5 py-2.5"
         />
         <FieldError id="contact-message-error" message={errors.message} />
       </div>
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
-        <Button type="submit" className="h-auto min-h-[44px] px-5 py-3">
+        <Button type="submit" className="h-auto min-h-11 px-5 py-3">
           {labels.submitEmail}
         </Button>
 
-        {actionLinks?.issue ? (
+        {category === "bug" || actionLinks?.issue ? (
           <Button
             asChild
             variant="outline"
-            className="h-auto min-h-[44px] px-5 py-3"
+            className="h-auto min-h-11 px-5 py-3"
           >
             <a
-              href={actionLinks.issue}
+              href={actionLinks?.issue ?? OFFICIAL_SITE_CONFIG.issuesUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -302,7 +306,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
           </p>
 
           <div className="flex flex-wrap gap-2">
-            <Button asChild size="sm" className="min-h-[36px] px-3.5">
+            <Button asChild size="sm" className="min-h-9 px-3.5">
               <a
                 href={actionLinks.gmail}
                 target="_blank"
@@ -317,7 +321,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
               variant="outline"
               size="sm"
               onClick={handleCopyDraft}
-              className="min-h-[36px] px-3.5"
+              className="min-h-9 px-3.5"
             >
               {copyStatus === "copied"
                 ? locale === "id"
@@ -336,7 +340,7 @@ export function ContactForm({ locale, labels, formNote }: ContactFormProps) {
               asChild
               variant="outline"
               size="sm"
-              className="min-h-[36px] px-3.5 text-brand-ink"
+              className="min-h-9 px-3.5 text-brand-ink"
             >
               <a href={actionLinks.mailto}>
                 {locale === "id" ? "Coba Aplikasi Email" : "Try Mail App"}

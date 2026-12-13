@@ -108,20 +108,23 @@ function formatContactBody(input: ContactFormInput): string {
 }
 
 function fitEncodedBody(prefixLength: number, body: string, maxLength: number): string {
-  const fullEncoded = encodeURIComponent(body);
+  const safeBody =
+    typeof body.toWellFormed === "function" ? body.toWellFormed() : body;
+  const fullEncoded = encodeURIComponent(safeBody);
   if (prefixLength + fullEncoded.length <= maxLength) {
     return fullEncoded;
   }
 
-  // Potong teks sumber secara bertahap sebelum di-encode agar urutan %XX tidak terpotong di tengah
+  // Gunakan code points Unicode agar pemotongan tidak memecah pasangan surrogate emoji maupun urutan %XX
+  const codePoints = Array.from(safeBody);
   const suffix = "...";
   let low = 0;
-  let high = body.length;
+  let high = codePoints.length;
   let best = "";
 
   while (low <= high) {
     const mid = Math.floor((low + high) / 2);
-    const candidate = `${body.slice(0, mid).trimEnd()}${suffix}`;
+    const candidate = `${codePoints.slice(0, mid).join("").trimEnd()}${suffix}`;
     const encoded = encodeURIComponent(candidate);
     if (prefixLength + encoded.length <= maxLength) {
       best = encoded;
